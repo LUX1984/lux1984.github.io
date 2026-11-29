@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>GiftBox v7.0 • Рулетка Telegram NFT, Обмен в 💎 и Колесо Искр</title>
-  <meta name="description" content="Рулетка настоящих коллекционных Telegram NFT (Fragment), 10× слот-стенка, Колесо Искр и Созвездия C0–C6!">
+  <title>GiftBox • Рулетка подарков Telegram и Колесо Искр</title>
+  <meta name="description" content="Рулетка лимитированных подарков Telegram, мгновенный обмен на алмазы и Колесо Искр.">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
   <style>
@@ -288,9 +288,8 @@
         </div>
       </div>
       <div class="pills">
-        <div class="pill" onclick="goTab('shop','stars')">💎 <span id="balCrystals">0</span></div>
+        <div class="pill" onclick="openQuickTopup()">💎 <span id="balCrystals">0</span> <span style="background:linear-gradient(135deg,#2563eb,#6366f1);border-radius:999px;padding:1px 6px;margin-left:2px;font-size:10px">＋</span></div>
         <div class="pill" onclick="goTab('shop','sparks')">✨ <span id="balSparks">0</span></div>
-        <div class="pill pill-add" onclick="goTab('shop','stars')">+💎</div>
         <div class="pill" onclick="toggleMute()" id="muteBtn">🔊</div>
         <div class="pill" onclick="toggleLang()" id="langBtn">RU</div>
       </div>
@@ -302,10 +301,10 @@
 
   <div class="nav">
     <button class="nbtn active" id="nav-wishes" onclick="goTab('wishes')"><span class="ico">🎰</span><span id="nl-wishes">Рулетка</span></button>
-    <button class="nbtn" id="nav-squad" onclick="goTab('squad')"><span class="ico">🚀</span><span id="nl-squad">Отряд</span></button>
-    <button class="nbtn" id="nav-nfts" onclick="goTab('nfts')"><span class="ico">🎨</span><span id="nl-nfts">Мои NFT</span></button>
-    <button class="nbtn" id="nav-shop" onclick="goTab('shop')"><span class="ico">🔮</span><span id="nl-shop">Лавка</span></button>
-    <button class="nbtn" id="nav-top" onclick="goTab('top')"><span class="ico">🏆</span><span id="nl-top">Топ</span></button>
+    <button class="nbtn" id="nav-squad" onclick="goTab('squad')"><span class="ico">⚡</span><span id="nl-squad">Экспедиция</span></button>
+    <button class="nbtn" id="nav-nfts" onclick="goTab('nfts')"><span class="ico">🎁</span><span id="nl-nfts">Инвентарь</span></button>
+    <button class="nbtn" id="nav-shop" onclick="goTab('shop')"><span class="ico">💎</span><span id="nl-shop">Магазин</span></button>
+    <button class="nbtn" id="nav-top" onclick="goTab('top')"><span class="ico">🏆</span><span id="nl-top">Рейтинг</span></button>
   </div>
 
   <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
@@ -487,25 +486,25 @@ function renderTop(){
   document.getElementById('langBtn').textContent=lang().toUpperCase();
   document.getElementById('topName').textContent=u.first_name + (u.equipped_title && CATALOG.cosmetics[u.equipped_title] ? ' • '+CATALOG.cosmetics[u.equipped_title].badge : '');
   const readyNfts = (STATE.nft_inventory||[]).filter(x=>x.status==='in_collection').length;
-  document.getElementById('topSub').textContent=`⚡ ${u.power_score} CP · 🎨 NFT: ${readyNfts} · 📖 ${u.unique_count}/35`;
+  document.getElementById('topSub').textContent=`⚡ ${u.power_score} CP · 🎁 ${t('Инвентарь','Gifts')}: ${readyNfts} · 📖 ${u.unique_count}/35`;
   const ava=document.getElementById('topAva');
   ava.className='brand-ava'+(u.equipped_frame && CATALOG.cosmetics[u.equipped_frame] ? ' '+CATALOG.cosmetics[u.equipped_frame].css : '');
   const sc = u.showcase_item && CATALOG.items[u.showcase_item];
   ava.innerHTML = sc ? `<img src="${sc.image_url}" style="width:26px;height:26px;object-fit:contain">` : '✨';
 
   document.getElementById('nl-wishes').textContent=t('Рулетка','Roulette');
-  document.getElementById('nl-squad').textContent=t('Отряд','Squad');
-  document.getElementById('nl-nfts').textContent=t('Мои NFT','My NFTs');
-  document.getElementById('nl-shop').textContent=t('Лавка','Shop');
-  document.getElementById('nl-top').textContent=t('Топ','Rank');
+  document.getElementById('nl-squad').textContent=t('Экспедиция','Squad');
+  document.getElementById('nl-nfts').textContent=t('Инвентарь','Inventory');
+  document.getElementById('nl-shop').textContent=t('Магазин','Shop');
+  document.getElementById('nl-top').textContent=t('Рейтинг','Rank');
 
   const wb=document.getElementById('welcomeBox');
   if(!u.welcome_spun){
     wb.innerHTML=`
       <div class="card" style="background:linear-gradient(135deg,rgba(250,204,21,.22),rgba(168,85,247,.22));border-color:rgba(250,204,21,.55)">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-          <div><div style="font-weight:900;font-size:13px;color:#fef08a">${t('🎁 Стартовый бонус Коллекционеру!','🎁 Collector Welcome Gift!')}</div>
-          <div style="font-size:11px;color:#e2e8f0;margin-top:2px">${t('Холо-Медведь + 290 💎 (490 💎 всего — на 1-ю прокрутку!) + 30 ✨','Holo Bear + 290 💎 (490 💎 total!) + 30 ✨')}</div></div>
+          <div><div style="font-weight:900;font-size:13px;color:#fef08a">${t('🎁 Стартовый подарок!','🎁 Starter Gift Ready!')}</div>
+          <div style="font-size:11px;color:#e2e8f0;margin-top:2px">${t('Холо-Медведь + 150 💎 + 100 ✨ Искр','Holo Bear + 150 💎 + 100 ✨ Sparks')}</div></div>
           <button class="btn btn-gold btn-sm btn-shine" onclick="claimWelcome()">${t('Забрать','Claim')}</button>
         </div>
       </div>`;
@@ -523,8 +522,8 @@ async function claimWelcome(){
         <div class="tag tag-gold">${t('СТАРТОВЫЙ ХРАНИТЕЛЬ','STARTER GUARDIAN')}</div>
         <h2 style="margin:10px 0 4px">${esc(itemName(wr))}</h2>
         <img src="${wr.image_url}" style="width:112px;height:112px;object-fit:contain;margin:6px 0">
-        <div style="font-size:13px;font-weight:900;color:var(--gold)">+290 💎 · +30 ✨ · ${t('Отправлен в Отряд #1!','Deployed to Squad #1!')}</div>
-        <button class="btn btn-gold btn-shine" style="width:100%;margin-top:12px" onclick="closeModal()">🎰 ${t('Крутить Рулетку!','Spin Now!')}</button>
+        <div style="font-size:13px;font-weight:900;color:var(--gold)">+150 💎 · +100 ✨ · ${t('Отправлен в Экспедицию!','Deployed to Squad!')}</div>
+        <button class="btn btn-gold btn-shine" style="width:100%;margin-top:12px" onclick="closeModal()">🎰 ${t('К рулетке','Back to Roulette')}</button>
       </div>`);
     }
   }catch(e){toast(e.message)}
@@ -532,7 +531,7 @@ async function claimWelcome(){
 
 /* ── Idle Roulette Showcase Drift ── */
 function tileHtml(it, extraCls=''){
-  const tag = it.is_nft ? (it.stars_rank===5?'★5 NFT':'★4 NFT') : '3★ 3D';
+  const tag = it.stars_rank===5 ? '5★' : (it.stars_rank===4 ? '4★' : '3★');
   return `<div class="rtile r${it.stars_rank} ${extraCls}">
     <span class="rtile-tag">${tag}</span>
     <img src="${it.image_url}" alt="">
@@ -596,14 +595,14 @@ function renderWishes(){
   const p4Pct = Math.min(100, Math.round((bp.pity_4 / b.hard_pity_4)*100));
   const inSoft = bp.pity_5 >= (b.soft_pity_5 - 1);
   const g5Badge = bp.guaranteed_5 ? `<span class="tag tag-gold">🔥 100% ${t('ГАРАНТ 5★','GUARANTEED 5★')}</span>` : `<span class="tag">⚖️ 50/50</span>`;
-  const modeBadge = b.mode==='nft_only' ? `<span class="tag tag-epic">🎁 100% REAL NFT</span>` : `<span class="tag tag-green">🎨 NFT + 3D + ✨</span>`;
+  const modeBadge = b.mode==='nft_only' ? `<span class="tag tag-epic">🎁 100% ${t('ПОДАРОК','GIFT')}</span>` : `<span class="tag tag-green">✨ 3D + ${t('Подарки','Gifts')}</span>`;
   const timerLine = b.banner_days ? `<span class="tag tag-gold">⏳ ${fmtLeft(CATALOG.banner_end_ts - Date.now()/1000)}</span>` : '';
 
   const prizeShowcase = getBannerPool(b.key).slice(0,12).map(it=>`
     <div class="lchip r${it.stars_rank}" onclick="openItemModal('${it.key}')">
       <img src="${it.image_url}" alt="">
       <div style="font-size:8.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(itemName(it))}</div>
-      <div style="font-size:8px;color:${it.stars_rank===5?'var(--gold)':(it.stars_rank===4?'var(--epic)':'var(--accent)')}">${it.is_nft?'NFT':'3D+✨'}</div>
+      <div style="font-size:8px;color:${it.stars_rank===5?'var(--gold)':(it.stars_rank===4?'var(--epic)':'var(--accent)')}">${it.is_nft?t('Подарок','Gift'):'3D + ✨'}</div>
     </div>`).join('');
 
   setTimeout(()=>startIdleBelt(b.key), 15);
@@ -627,11 +626,11 @@ function renderWishes(){
 
       <div class="pity-grid">
         <div class="pity-box ${inSoft?'hot-pity':''}">
-          <div class="pity-row"><span>${inSoft?'🔥 ГОРЯЧАЯ ЗОНА!':'★5 NFT Гарант'}</span><span style="color:var(--gold)">${bp.pity_5}/${b.hard_pity_5}</span></div>
+          <div class="pity-row"><span>${inSoft?'🔥 ГОРЯЧАЯ ЗОНА!':'★5 Гарант'}</span><span style="color:var(--gold)">${bp.pity_5}/${b.hard_pity_5}</span></div>
           <div class="bar bar-gold"><i style="width:${p5Pct}%"></i></div>
         </div>
         <div class="pity-box">
-          <div class="pity-row"><span>${b.mode==='nft_only'?'★4 Epic NFT':'★4 NFT Гарант'}</span><span style="color:var(--epic)">${bp.pity_4}/${b.hard_pity_4}</span></div>
+          <div class="pity-row"><span>${b.mode==='nft_only'?'★4 Epic Подарок':'★4 Гарант'}</span><span style="color:var(--epic)">${bp.pity_4}/${b.hard_pity_4}</span></div>
           <div class="bar bar-epic"><i style="width:${p4Pct}%"></i></div>
         </div>
       </div>
@@ -643,20 +642,20 @@ function renderWishes(){
         </button>
         <button class="btn btn-gold btn-shine" ${PULLING?'disabled':''} onclick="doSpin('${b.key}',10)">
           <span>⚡ ${t('Крутить 10×','Spin 10×')}</span>
-          <span class="sub">💎 ${b.cost_10} · ${t('Гарант NFT','NFT Guar.')}</span>
+          <span class="sub">💎 ${b.cost_10} · ${t('Гарант 4★','4★ Guar.')}</span>
         </button>
       </div>
     </div>
 
     ${STATE.user.blessing_days_left > 0 && STATE.user.can_claim_blessing ? `
       <div class="card" style="border-color:rgba(56,189,248,.45);display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <div><div style="font-weight:900;font-size:13px">🌙 ${t('Благословение готово: +90 💎!','Blessing Ready: +90 💎!')}</div>
-        <div class="sub">${t('Осталось дн.:','Days:')} ${STATE.user.blessing_days_left}</div></div>
-        <button class="btn btn-blue btn-sm" onclick="claimBlessing()">+90 💎</button>
+        <div><div style="font-weight:900;font-size:13px">🌙 ${t('Абонемент: готовы +75 💎!','Monthly Pass: +75 💎 ready!')}</div>
+        <div class="sub">${t('Осталось дн.:','Days left:')} ${STATE.user.blessing_days_left}</div></div>
+        <button class="btn btn-blue btn-sm" onclick="claimBlessing()">+75 💎</button>
       </div>` : ''}
 
     <div class="card">
-      <div class="sec-h"><h3>🎁 ${t('Призы в этой рулетке','Inside This Box')}</h3><span class="tag tag-green">${t('Обмен на 💎 или вывод TON','Swap to 💎 / Claim TON')}</span></div>
+      <div class="sec-h"><h3>🎁 ${t('Призы в этом кейсе','Inside This Case')}</h3><span class="tag tag-green">${t('В алмазы 💎 или в профиль','Swap 💎 / Withdraw')}</span></div>
       <div class="loot-strip">${prizeShowcase}</div>
     </div>`;
 }
@@ -683,7 +682,7 @@ async function doSpin(bKey, count){
   }catch(e){
     PULLING=false; renderAll();
     if(e.message.includes('алмазов') || e.message.toLowerCase().includes('crystals')){
-      toast(e.message); setTimeout(()=>goTab('shop','stars'), 500);
+      openQuickTopup();
     } else { toast(e.message); }
   }
 }
@@ -795,15 +794,15 @@ function runMultiReelWall(results){
 function showResultsModal(results){
   const wonNfts = results.filter(r=>r.is_nft && r.nft_inv_id);
   const cardsHtml = results.map((r,idx)=>{
-    const badge = r.is_nft ? `<span style="color:#6ee7b7">REAL NFT!</span>` : `<span style="color:#fde047">C${r.constellation} +${r.sparks_gained}✨</span>`;
+    const badge = r.is_nft ? `<span style="color:${r.stars_rank===5?'#fde047':'#c084fc'}">${r.stars_rank===5?'🏆 5★ ПОДАРОК':'🎁 4★ ПОДАРОК'}</span>` : `<span style="color:#fde047">C${r.constellation} +${r.sparks_gained}✨</span>`;
     const swapBtn = (r.is_nft && r.nft_inv_id)
-      ? `<button class="btn btn-green btn-sm btn-shine" id="res-rec-${r.nft_inv_id}" style="width:100%;margin-top:6px;padding:6px 6px;font-size:10.5px" onclick="recycleNft(${r.nft_inv_id}, true, 'res-rec-${r.nft_inv_id}')">💎 +${r.recycle_crystals} 💎 +${r.recycle_sparks}✨</button>`
+      ? `<button class="btn btn-green btn-sm btn-shine" id="res-rec-${r.nft_inv_id}" style="width:100%;margin-top:6px;padding:6px 6px;font-size:10.5px" onclick="recycleNft(${r.nft_inv_id}, true, 'res-rec-${r.nft_inv_id}')">💎 ${t('В алмазы','Swap')} · +${r.recycle_crystals}</button>`
       : '';
     return `<div class="rev-card r${r.stars_rank}" style="animation-delay:${idx*0.035}s">
       <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:900"><span>${starBadges(r.stars_rank)}</span>${badge}</div>
       <img src="${r.image_url}" alt="">
       <div style="font-size:11px;font-weight:800">${esc(lang()==='en'?r.name_en:r.name_ru)}</div>
-      ${r.is_nft ? `<div style="font-size:9px;color:#7dd3fc;font-weight:800">+${r.sparks_gained} ✨ · ${t('Можно сразу в 💎','Instant 💎 swap')}</div>`:''}
+      ${r.is_nft ? `<div style="font-size:9px;color:#7dd3fc;font-weight:800">+${r.sparks_gained} ✨ · ${t('В инвентаре','In Inventory')}</div>`:''}
       ${r.won_5050 ? `<div style="font-size:9px;color:#34d399;font-weight:900">50/50 WIN!</div>`:''}
       ${r.lost_5050 ? `<div style="font-size:9px;color:#fb7185;font-weight:900">${t('СЛЕД. 5★ ГАРАНТ!','NEXT 5★ GUARANTEED!')}</div>`:''}
       ${swapBtn}
@@ -813,15 +812,15 @@ function showResultsModal(results){
   const totRecS = wonNfts.reduce((s,x)=>s+(x.recycle_sparks||0), 0);
   const wonIdsJson = JSON.stringify(wonNfts.map(x=>x.nft_inv_id));
   const batchBtn = wonNfts.length >= 2
-    ? `<button class="btn btn-green btn-shine" id="res-rec-all" style="width:100%;margin-top:8px" onclick='recycleBatchIds(${wonIdsJson}, true)'>♻️ ${t(`Обменять все ${wonNfts.length} NFT → +${totRecC} 💎 (+${totRecS} ✨)`,`Swap All ${wonNfts.length} NFTs → +${totRecC} 💎`)}</button>`
+    ? `<button class="btn btn-green btn-shine" id="res-rec-all" style="width:100%;margin-top:8px" onclick='recycleBatchIds(${wonIdsJson}, true)'>💎 ${t(`Обменять все (${wonNfts.length}) → +${totRecC} 💎 (+${totRecS} ✨)`,`Swap All (${wonNfts.length}) → +${totRecC} 💎`)}</button>`
     : '';
   const anyNft = wonNfts.length > 0;
   openModal(`
-    <h3 style="margin:0 0 6px;text-align:center">${t('Итоги рулетки','Spin Results')} (${results.length}×)</h3>
+    <h3 style="margin:0 0 6px;text-align:center">${t('Итоги открытия','Results')} (${results.length}×)</h3>
     <div class="reveal-grid" style="${results.length===1?'grid-template-columns:1fr':''}">${cardsHtml}</div>
     ${batchBtn}
-    ${anyNft?`<button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="closeModal();goTab('nfts')">📤 ${t('В Мои NFT (вывод на TON)','My NFTs (Withdraw to TON)')}</button>`:''}
-    <button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="closeModal()">${t('Крутить дальше','Keep Spinning')}</button>`);
+    ${anyNft?`<button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="closeModal();goTab('nfts')">🎁 ${t('Перейти в Инвентарь (вывод)','Open Inventory (Withdraw)')}</button>`:''}
+    <button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="closeModal()">${t('Крутить дальше','Spin Again')}</button>`);
 }
 
 /* ── Neon Spark Wheel View & Physics ── */
@@ -835,7 +834,7 @@ function renderWheelView(){
   return `
     <div class="stage">
       <div class="stage-top">
-        <span class="tag tag-gold">🎡 ${t('100% БЕЗ ПРОИГРЫШЕЙ','ZERO EMPTY SECTORS')}</span>
+        <span class="tag tag-gold">🎡 ${t('КАЖДЫЙ СЕКТОР — ВЫИГРЫШ','EVERY SPIN WINS')}</span>
         <button class="btn ${TURBO?'btn-gold':'btn-ghost'} btn-sm" onclick="toggleTurbo()">⚡ ${t('Турбо','Turbo')}</button>
       </div>
       <div class="wheel-stage">
@@ -845,11 +844,11 @@ function renderWheelView(){
       </div>
       <button class="btn btn-gold btn-shine" style="width:100%" ${PULLING?'disabled':''} onclick="spinSparkWheel()">
         <span>🎡 ${t('КРУТИТЬ КОЛЕСО ИСКР','SPIN SPARK WHEEL')}</span>
-        <span class="sub">✨ ${sw.cost} ${t('Искр → Алмазы 💎 или 4★ NFT','Sparks → 💎 or 4★ NFT')}</span>
+        <span class="sub">✨ ${sw.cost} ${t('Искр → до +990 💎','Sparks → up to +990 💎')}</span>
       </button>
     </div>
     <div class="card">
-      <div class="sec-h"><h3>📊 ${t('Сектора Колеса (каждый крутой!)','Wheel Sectors (Every Spin Wins!)')}</h3></div>
+      <div class="sec-h"><h3>📊 ${t('Сектора Колеса','Wheel Sectors')}</h3></div>
       <div class="loot-strip">${sectorsList}</div>
     </div>`;
 }
@@ -921,21 +920,10 @@ async function spinSparkWheel(){
         PULLING=false;
         renderTop();
         if(btn) btn.disabled=false;
-        if(w.kind==='nft'){
-          FX.burst(130, true); SFX.win5(); haptic('success');
-          openModal(`<div style="text-align:center">
-            <div class="tag tag-gold">🎉 ${t('ДЖЕКПОТ КОЛЕСА ИСКР!','SPARK WHEEL JACKPOT!')}</div>
-            <h2 style="margin:8px 0 4px">${esc(lang()==='en'?w.nft_name_en:w.nft_name_ru)}</h2>
-            <img src="${w.image_url}" style="width:120px;height:120px;object-fit:contain">
-            <p style="font-size:12px;color:var(--muted)">${t('Можно сразу обменять на Алмазы и крутить дальше или вывести на TON-кошелёк!','Swap instantly into Diamonds to keep spinning or withdraw to TON!')}</p>
-            ${w.nft_inv_id?`<button class="btn btn-green btn-shine" style="width:100%;margin-bottom:8px" onclick="recycleNft(${w.nft_inv_id}, true);closeModal()">💎 ${t(`Обменять на +${w.recycle_crystals} 💎 (+${w.recycle_sparks} ✨)`,`Swap for +${w.recycle_crystals} 💎 (+${w.recycle_sparks} ✨)`)}</button>`:''}
-            <button class="btn btn-gold" style="width:100%" onclick="closeModal();goTab('nfts')">📤 ${t('Оставить / Вывести NFT','Keep / Withdraw NFT')}</button>
-          </div>`);
-        } else {
-          if(w.crystals >= 320){ FX.burst(80); SFX.win4(); haptic('success'); }
-          else { SFX.win3(); haptic('medium'); }
-          toast(`🎡 Выигрыш Колеса: +${w.crystals} 💎!`);
-        }
+        if(w.crystals >= 250){ FX.burst(110, w.crystals>=490); SFX.win5(); haptic('success'); }
+        else if(w.crystals >= 110){ FX.burst(55, false); SFX.win4(); haptic('success'); }
+        else { SFX.win3(); haptic('medium'); }
+        toast(`🎡 Колесо Искр: +${w.crystals} 💎!`);
       }
     }
     requestAnimationFrame(frame);
@@ -947,16 +935,16 @@ async function spinSparkWheel(){
 function showRatesModal(bKey){
   const b=CATALOG.banners.find(x=>x.key===bKey)||CATALOG.banners[0];
   openModal(`
-    <h3 style="margin:0 0 8px">📜 ${t('Точные шансы и Правила','Drop Rates & Fair Rules')}</h3>
+    <h3 style="margin:0 0 8px">📜 ${t('Шансы и правила','Odds & Rules')}</h3>
     <div class="card" style="background:#070b18;margin-bottom:10px;font-size:12px;line-height:1.5">
-      <div><b>5★ Легендарный Telegram NFT:</b> база <b>${b.base_5_pct}%</b> · Soft Pity с <b>${b.soft_pity_5}-й</b> · Hard Pity 100% на <b>${b.hard_pity_5}-й</b></div>
-      <div><b>4★ ${b.mode==='nft_only'?'Epic NFT':'Коллекционный NFT'}:</b> база <b>${b.base_4_pct}%</b> · Hard Pity 100% каждые <b>${b.hard_pity_4}</b> круток</div>
-      <div><b>Базовый итог:</b> ${b.mode==='nft_only'?'100% реальный Base Fragment NFT + 40 ✨ Искр':'3★ 3D-карточка Альбома + ✨ Искры (обмен или Колесо Искр)'}</div>
-      ${b.has_5050 ? `<div><b>Система 50/50:</b> первый 5★ с шансом 50% ивентовый (${esc(itemName(CATALOG.items[b.featured_5[0]]))}); иначе следующий 5★ — <b>100% ивентовый!</b></div>`:''}
+      <div><b>5★ Подарок:</b> база <b>${b.base_5_pct}%</b> · Soft Pity с <b>${b.soft_pity_5}-й</b> · 100% на <b>${b.hard_pity_5}-й</b></div>
+      <div><b>4★ ${b.mode==='nft_only'?'Редкий подарок':'Подарок'}:</b> база <b>${b.base_4_pct}%</b> · 100% каждые <b>${b.hard_pity_4}</b></div>
+      <div><b>Базовый приз:</b> ${b.mode==='nft_only'?'100% подарок Telegram + 20 ✨':'3D-карта коллекции + ✨ Искры'}</div>
+      ${b.has_5050 ? `<div><b>Система 50/50:</b> первый 5★ с шансом 50% главный (${esc(itemName(CATALOG.items[b.featured_5[0]]))}); иначе следующий 5★ — <b>100% главный!</b></div>`:''}
     </div>
     <div style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:12px">
-      ${t('<b>Умная гача-экономика v7.0:</b> 0 пустых спинов. Каждый выигранный NFT можно <b>сразу обменять на 💎 Алмазы и ✨ Искры</b> чтобы крутить дальше, или вывести на личный TON-кошелёк (вывод на блокчейн открывается после покупок от 149 ⭐ — защита от мультиаккаунтов).',
-          '<b>Smart Gacha v7.0:</b> zero empty pulls. Every won NFT can be <b>instantly exchanged for 💎 Diamonds + ✨ Sparks</b> to keep spinning, or withdrawn to your personal TON wallet (blockchain withdrawal unlocks at 149 ⭐+ purchases for anti-sybil protection).')}
+      ${t('<b>Как работает обмен и вывод:</b> любой выпавший подарок можно сразу обменять на 💎 Алмазы без комиссии и крутить дальше, либо забрать в свой профиль Telegram (отдельный аккаунт-отправитель; доступно от 250 ⭐ покупок, комиссия сети 250 💎).',
+          '<b>Exchange & Withdrawal:</b> exchange any won gift for 💎 Diamonds immediately with zero wait, or withdraw directly to your Telegram profile (separate courier account; unlocked at 250 ⭐ total packs, 250 💎 network fee).')}
     </div>
     <button class="btn btn-blue" style="width:100%" onclick="closeModal()">OK</button>`);
 }
@@ -1009,38 +997,44 @@ async function claimQuest(qKey){ try{ const r=await api('/api/quests/claim','POS
 async function claimBp(level, track){ try{ const r=await api('/api/bp/claim','POST',{level,track}); STATE=r; SFX.win4(); toast(`+${r.reward.crystals} 💎 +${r.reward.sparks} ✨!`); renderAll(); }catch(e){toast(e.message)} }
 
 function renderNftsAndAlbum(){
-  const u=STATE.user; const nfts=STATE.nft_inventory||[];
+  const u=STATE.user;
+  const nfts=(STATE.nft_inventory||[]).filter(n=>n.status!=='recycled');
   const ready=nfts.filter(n=>n.status==='in_collection');
   const ready4=ready.filter(n=>(CATALOG.items[n.item_key]?.stars_rank||4)<=4);
   const totC=ready.reduce((s,n)=>s+(n.recycle_crystals||0),0);
   const totS=ready.reduce((s,n)=>s+(n.recycle_sparks||0),0);
   const tot4C=ready4.reduce((s,n)=>s+(n.recycle_crystals||0),0);
-  const tot4S=ready4.reduce((s,n)=>s+(n.recycle_sparks||0),0);
+  const relU=(STATE.relayer && STATE.relayer.username) || CATALOG.relayer_username || '';
 
   const batchBanner = ready.length ? `
-    <div style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(250,204,21,.12));border:1px solid rgba(52,211,153,.45);border-radius:14px;padding:9px;margin-bottom:10px">
-      <div style="font-size:11.5px;font-weight:900;color:#6ee7b7;margin-bottom:6px">💎 ${t('Сначала крути дальше: мгновенный обмен NFT на Алмазы','Spin More First: Instant NFT → Diamonds Exchange')}</div>
+    <div style="background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(56,189,248,.10));border:1px solid rgba(52,211,153,.4);border-radius:14px;padding:9px;margin-bottom:10px">
+      <div style="font-size:11.5px;font-weight:900;color:#6ee7b7;margin-bottom:6px">💎 ${t('Обменять на алмазы и крутить дальше','Convert to Diamonds & Keep Spinning')}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btn-green btn-sm btn-shine" style="flex:1" onclick="recycleAllNfts(null)">♻️ ${t(`Обменять все (${ready.length}) → +${totC} 💎 (+${totS}✨)`,`Swap All (${ready.length}) → +${totC} 💎`)}</button>
-        ${(ready4.length>0 && ready4.length<ready.length)?`<button class="btn btn-ghost btn-sm" onclick="recycleAllNfts(4)">♻️ 4★ (${ready4.length}) → +${tot4C}💎</button>`:''}
+        <button class="btn btn-green btn-sm btn-shine" style="flex:1" onclick="recycleAllNfts(null)">💎 ${t(`Обменять все (${ready.length}) → +${totC} 💎 (+${totS}✨)`,`Swap All (${ready.length}) → +${totC} 💎`)}</button>
+        ${(ready4.length>0 && ready4.length<ready.length)?`<button class="btn btn-ghost btn-sm" onclick="recycleAllNfts(4)">Только 4★ → +${tot4C}💎</button>`:''}
       </div>
     </div>` : '';
 
   const nftListHtml = nfts.length ? nfts.map(n=>{
     const it=CATALOG.items[n.item_key];
-    const stTag = n.status==='in_collection' ? `<span class="tag tag-green">${t('В наличии · Обмен или вывод','Ready · Swap or Withdraw')}</span>`
-                : (n.status==='pending_transfer'||n.status==='sending_tx' ? `<span class="tag tag-gold">⏳ ${t('Передаётся в TON (1–24ч)','Pending TON Transfer')}</span>`
-                : (n.status==='recycled' ? `<span class="tag">♻️ ${t(`Обменян на +${n.recycled_crystals} 💎 (+${n.recycled_sparks} ✨)`,`Swapped for +${n.recycled_crystals} 💎`)}</span>`
-                : `<span class="tag tag-epic">✅ ${t('Отправлен на кошелёк','Transferred to TON')}</span>`));
-    const lockHint = (n.status==='in_collection' && !n.can_withdraw)
-      ? `<div class="sub" style="color:var(--gold);margin-top:3px;font-size:9.5px">${t(`Вывод на TON от ${n.withdraw_req_stars} ⭐ покупок · Обмен на 💎 доступен сразу!`,`TON unlock at ${n.withdraw_req_stars} ⭐ purchases · Instant 💎 swap ready!`)}</div>` : '';
+    const modeLabel = n.delivery_mode==='ton' ? '💎 TON' : '📲 Telegram';
+    const stTag = n.status==='in_collection' ? `<span class="tag tag-green">${t('Готов к обмену или выводу','Ready to Swap or Withdraw')}</span>`
+                : (n.status==='pending_transfer'||n.status==='sending_tx'
+                    ? `<span class="tag tag-gold">⏳ ${modeLabel} · ${esc(n.claim_code||'В очереди')}</span>`
+                    : `<span class="tag tag-epic">✅ ${t('Отправлен','Sent')} (${modeLabel})</span>`);
+    const lockHint = (n.status==='in_collection' && !n.withdraw_paid_unlocked)
+      ? `<div class="sub" style="color:var(--gold);margin-top:3px;font-size:9.5px">${t(`Вывод от ${n.withdraw_req_stars} ⭐ покупок · Обмен на 💎 открыт сразу`,`Withdraw unlocks at ${n.withdraw_req_stars} ⭐ · Instant swap ready`)}</div>`
+      : (n.status==='pending_transfer' && relU ? `<div class="sub" style="color:#7dd3fc;margin-top:3px;font-size:9.5px">${t(`Курьер: @${relU} · Отправь ему код ${n.claim_code}`,`Courier: @${relU} · Send code ${n.claim_code}`)}</div>` : '');
     const actions = n.status==='in_collection' ? `<div class="nft-actions">
-        <button class="btn btn-green btn-sm btn-shine" onclick="recycleNft(${n.id}, false)">💎 +${n.recycle_crystals} 💎</button>
-        <button class="btn btn-ghost btn-sm" onclick="claimNft(${n.id})">📤 ${t('Вывести','TON')}</button>
-      </div>` : '';
+        <button class="btn btn-green btn-sm btn-shine" onclick="recycleNft(${n.id}, false)">💎 +${n.recycle_crystals}</button>
+        <button class="btn btn-ghost btn-sm" onclick="openWithdrawModal(${n.id})">🎁 ${t('Забрать','Withdraw')}</button>
+      </div>` : (n.status==='pending_transfer' ? `<div class="nft-actions">
+        ${relU?`<button class="btn btn-blue btn-sm" onclick="shareInvite('https://t.me/${esc(relU)}')">💬</button>`:''}
+        <button class="btn btn-ghost btn-sm" onclick="cancelNftClaim(${n.id})">↩️ ${t('Отменить','Cancel')}</button>
+      </div>` : '');
     return `<div class="nft-row"><div style="display:flex;align-items:center;gap:9px;min-width:170px"><img src="${it?it.image_url:''}" style="width:44px;height:44px;object-fit:contain">
       <div><div style="font-weight:900;font-size:13px">${esc(it?itemName(it):n.item_key)}</div><div style="margin-top:3px">${stTag}</div>${lockHint}</div></div>${actions}</div>`;
-  }).join('') : `<div class="sub" style="color:var(--muted)">${t('Выбивай 4★/5★ NFT в Рулетке или Колесе Искр — их можно сразу обменять в 💎 для новых круток или вывести на TON-кошелёк!','Win 4★/5★ NFTs in Roulette or Spark Wheel to swap into 💎 or withdraw to TON!')}</div>`;
+  }).join('') : `<div class="sub" style="color:var(--muted)">${t('Выигранные подарки 4★ и 5★ появятся здесь — их можно обменять на 💎 или забрать в профиль Telegram.','Won 4★ and 5★ gifts appear here — swap them to 💎 or withdraw to your Telegram profile.')}</div>`;
 
   const owned=ownedMap();
   const msHtml=(CATALOG.milestones||[]).map(m=>{const done=u.milestones_claimed.includes(m.count);const can=!done&&u.unique_count>=m.count;
@@ -1050,22 +1044,20 @@ function renderNftsAndAlbum(){
   else if(ALBUM_FILTER==='owned') list=list.filter(x=>!!owned[x.key]); else if(ALBUM_FILTER==='missing') list=list.filter(x=>!owned[x.key]);
   const cards=list.map(it=>{const ow=owned[it.key];
     return `<div class="item-card r${it.stars_rank} ${ow?'':'locked'}" onclick="openItemModal('${it.key}')">
-      <div class="ic-top"><span>${it.is_nft?'🎨':starBadges(it.stars_rank)}</span>${ow?`<span class="c-badge">C${ow.constellation}</span>`:`<span>🔒</span>`}</div>
+      <div class="ic-top"><span>${it.is_nft?'🎁':starBadges(it.stars_rank)}</span>${ow?`<span class="c-badge">C${ow.constellation}</span>`:`<span>🔒</span>`}</div>
       <img src="${it.image_url}" alt=""><div class="ic-name">${esc(itemName(it))}</div><div class="ic-pw">${ow?`⚡ ${ow.power} CP`:`+${it.base_power} CP`}</div></div>`;}).join('');
 
   return `
     <div class="card" style="border-color:rgba(192,132,252,.45)">
-      <div class="sec-h"><h3>🎨 ${t('Мои Telegram NFT','My Telegram NFTs')} (${ready.length}/${nfts.length})</h3><span class="tag tag-green">${t('💎 Обмен в 💎 / 📤 Вывод TON','💎 Swap to 💎 / 📤 TON')}</span></div>
+      <div class="sec-h"><h3>🎁 ${t('Инвентарь подарков','Gift Inventory')} (${ready.length})</h3><span class="tag">${relU?`🤖 @${esc(relU)}`:t('Авто/ручная отправка','Profile / TON')}</span></div>
       ${batchBanner}
-      <div style="margin-bottom:10px"><div class="sub" style="margin-bottom:4px;color:var(--muted)">${t('TON-кошелёк для вывода NFT (UQ... / EQ...):','Your TON receiving wallet (UQ... / EQ...):')}</div>
-      <div style="display:flex;gap:7px"><input class="input" id="tonAddrInp" value="${esc(u.ton_wallet||'')}" placeholder="UQ..."><button class="btn btn-blue btn-sm" onclick="saveWallet()">${t('Сохранить','Save')}</button></div></div>
       ${nftListHtml}
     </div>
-    <div class="card"><div class="sec-h"><h3>📖 ${t('Астральный Альбом','Astral Album')} (${u.unique_count}/35)</h3><span class="tag tag-gold">⚡ ${u.power_score} CP</span></div>
+    <div class="card"><div class="sec-h"><h3>📖 ${t('Коллекция','Collection')} (${u.unique_count}/35)</h3><span class="tag tag-gold">⚡ ${u.power_score} CP</span></div>
       <div class="streak-row" style="grid-template-columns:repeat(5,1fr)">${msHtml}</div></div>
     <div class="filters">
       <button class="fbtn ${ALBUM_FILTER==='all'?'active':''}" onclick="ALBUM_FILTER='all';renderAll()">${t('Все 35','All 35')}</button>
-      <button class="fbtn ${ALBUM_FILTER==='nft'?'active':''}" onclick="ALBUM_FILTER='nft';renderAll()">🎨 NFT (19)</button>
+      <button class="fbtn ${ALBUM_FILTER==='nft'?'active':''}" onclick="ALBUM_FILTER='nft';renderAll()">🎁 ${t('Подарки','Gifts')} (19)</button>
       <button class="fbtn ${ALBUM_FILTER==='card'?'active':''}" onclick="ALBUM_FILTER='card';renderAll()">✨ 3D (16)</button>
       <button class="fbtn ${ALBUM_FILTER==='owned'?'active':''}" onclick="ALBUM_FILTER='owned';renderAll()">${t('Открыты','Owned')}</button>
       <button class="fbtn ${ALBUM_FILTER==='missing'?'active':''}" onclick="ALBUM_FILTER='missing';renderAll()">${t('Нет','Missing')}</button>
@@ -1096,7 +1088,7 @@ async function recycleAllNfts(maxRank=null){
     STATE = res; const rec = res.recycled;
     SFX.win5(); FX.burst(95, true); haptic('success');
     renderAll();
-    toast(`♻️ Обменяно ${rec.count} NFT → +${rec.crystals} 💎 (+${rec.sparks} ✨)!`);
+    toast(`💎 Обменяно ${rec.count} шт. → +${rec.crystals} 💎 (+${rec.sparks} ✨)!`);
   }catch(e){ toast(e.message); }
 }
 
@@ -1108,21 +1100,101 @@ async function recycleBatchIds(invIds, closeAfter=false){
     SFX.win5(); FX.burst(100, true); haptic('success');
     if(closeAfter) closeModal();
     renderAll();
-    toast(`♻️ Обменяно ${rec.count} NFT → +${rec.crystals} 💎 (+${rec.sparks} ✨)!`);
+    toast(`💎 Обменяно ${rec.count} шт. → +${rec.crystals} 💎 (+${rec.sparks} ✨)!`);
   }catch(e){ toast(e.message); }
 }
 
-async function saveWallet(){ const w=(document.getElementById('tonAddrInp')?.value||'').trim(); try{ STATE=await api('/api/wallet/set','POST',{wallet:w}); toast(t('TON-кошелёк сохранён!','Saved!')); renderAll(); }catch(e){toast(e.message)} }
-async function claimNft(invId){
-  const w=(document.getElementById('tonAddrInp')?.value||'').trim();
-  try{
-    const res=await api('/api/nft/claim','POST',{inv_id:invId, wallet:w}); STATE=res; renderAll();
-    openModal(`<h3 style="margin:0 0 8px">🎨 ${res.claim_status==='transferred'?t('NFT отправлен!','NFT Sent!'):t('Заявка принята!','Queued!')}</h3><p style="font-size:13px">${esc(res.message)}</p><button class="btn btn-gold" style="width:100%" onclick="closeModal()">OK</button>`);
-  }catch(e){toast(e.message)}
+let WD_MODE = 'tg_gift';
+function openWithdrawModal(invId, mode='tg_gift'){
+  WD_MODE = mode;
+  const u = STATE.user;
+  const n = (STATE.nft_inventory||[]).find(x=>x.id===invId);
+  if(!n) return;
+  const it = CATALOG.items[n.item_key];
+  const fee = n.withdraw_fee_crystals ?? u.withdraw_fee_crystals ?? 250;
+  const relU = (STATE.relayer && STATE.relayer.username) || CATALOG.relayer_username || '';
+  const tabs = `<div class="sub-seg" style="margin-bottom:10px">
+    <button class="seg-btn ${WD_MODE==='tg_gift'?'active':''}" onclick="openWithdrawModal(${invId},'tg_gift')">📲 ${t('Профиль Telegram','Telegram Profile')}</button>
+    <button class="seg-btn ${WD_MODE==='ton'?'active':''}" onclick="openWithdrawModal(${invId},'ton')">💎 ${t('TON-кошелёк','TON Wallet')}</button>
+  </div>`;
+  const form = WD_MODE==='tg_gift'
+    ? `<div class="sub" style="margin-bottom:4px;color:var(--muted)">${t('Ваш @username в Telegram для доставки подарка:','Recipient Telegram @username:')}</div>
+       <input class="input" id="wdTgInp" value="${esc(u.username?'@'+u.username:'')}" placeholder="@username">`
+    : `<div class="sub" style="margin-bottom:4px;color:var(--muted)">${t('TON-адрес для перевода NFT (UQ... / EQ...):','TON receiving address (UQ... / EQ...):')}</div>
+       <input class="input" id="wdTonInp" value="${esc(u.ton_wallet||'')}" placeholder="UQ...">`;
+
+  let cta = `<button class="btn btn-gold btn-shine" style="width:100%;margin-top:10px" onclick="submitWithdraw(${invId})">🎁 ${t(`Заказать вывод (${fee>0?`-${fee} 💎`:'бесплатно'})`,`Confirm Withdrawal (${fee>0?`-${fee} 💎`:'free'})`)}</button>`;
+  if(!n.withdraw_paid_unlocked){
+    cta = `<div class="card" style="background:rgba(250,204,21,.10);border-color:rgba(250,204,21,.4);font-size:11.5px;margin-top:10px">
+      ${t(`Вывод подарков открывается при покупках от <b>${n.withdraw_req_stars} ⭐</b> (сейчас ${u.paid_stars_total} ⭐). Сейчас можно выгодно обменять на +${n.recycle_crystals} 💎 или пополнить Звёзды.`,
+          `Withdrawals unlock at <b>${n.withdraw_req_stars} ⭐</b> total packs (now ${u.paid_stars_total} ⭐).`)}
+    </div>
+    <button class="btn btn-blue btn-shine" style="width:100%" onclick="openQuickTopup()">⭐ ${t('Открыть вывод / Пополнить 💎','Unlock Withdrawals')}</button>`;
+  } else if(u.crystals < fee){
+    cta = `<button class="btn btn-blue btn-shine" style="width:100%;margin-top:10px" onclick="openQuickTopup()">💎 ${t(`Не хватает ${fee - u.crystals} 💎 на комиссию — Пополнить`,`Need ${fee} 💎 fee — Top Up`)}</button>`;
+  }
+
+  openModal(`
+    <div style="text-align:center;margin-bottom:8px">
+      <img src="${it?it.image_url:''}" style="width:68px;height:68px;object-fit:contain">
+      <h3 style="margin:4px 0 2px">${esc(it?itemName(it):n.item_key)}</h3>
+      <div class="sub" style="color:var(--muted)">${fee>0?t(`Комиссия отправки: ${fee} 💎 (возвращается при отмене)`,`Network fee: ${fee} 💎`):t('Комиссия: 0 💎','Zero fee')}${relU?` · @${esc(relU)}`:''}</div>
+    </div>
+    ${tabs}${form}${cta}
+    <button class="btn btn-green" style="width:100%;margin-top:8px" onclick="closeModal();recycleNft(${invId}, false)">💎 ${t(`Вместо вывода: +${n.recycle_crystals} 💎 прямо сейчас`,`Swap to +${n.recycle_crystals} 💎 instead`)}</button>
+    <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="closeModal()">${t('Закрыть','Close')}</button>`);
 }
+
+async function submitWithdraw(invId){
+  const tgU = (document.getElementById('wdTgInp')?.value||'').trim();
+  const wallet = (document.getElementById('wdTonInp')?.value||'').trim();
+  try{
+    const res = await api('/api/nft/claim','POST',{inv_id:invId, delivery_mode:WD_MODE, tg_username:tgU, wallet});
+    STATE = res; SFX.win4(); renderAll();
+    const relBtn = res.relayer_username
+      ? `<button class="btn btn-blue btn-shine" style="width:100%;margin-top:8px" onclick="shareInvite('https://t.me/${esc(res.relayer_username)}')">💬 ${t(`Написать курьеру @${res.relayer_username}`,`Message @${res.relayer_username}`)}</button>` : '';
+    openModal(`
+      <h3 style="margin:0 0 6px;text-align:center">🎁 ${res.claim_status==='transferred'?t('Отправлено!','Sent!'):t('Заявка оформлена','Order Created')}</h3>
+      <div class="card" style="background:#070b18;text-align:center">
+        <div class="sub" style="color:var(--muted)">${t('Код получения','Claim Code')}</div>
+        <div style="font-size:20px;font-weight:900;letter-spacing:1.5px;color:var(--gold);margin:4px 0">${esc(res.claim_code||'')}</div>
+      </div>
+      <p style="font-size:12.5px;line-height:1.45">${res.message}</p>
+      ${relBtn}
+      <button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="closeModal()">OK</button>`);
+  }catch(e){
+    if(e.message.includes('комиссия') || e.message.toLowerCase().includes('crystals')) openQuickTopup();
+    else toast(e.message);
+  }
+}
+
+async function cancelNftClaim(invId){
+  try{
+    const res = await api('/api/nft/cancel_claim','POST',{inv_id:invId});
+    STATE = res; SFX.click(); renderAll();
+    const ref = res.cancelled?.refunded_crystals || 0;
+    toast(ref ? `↩️ Заявка отменена, +${ref} 💎 возвращены!` : t('Заявка отменена','Cancelled'));
+  }catch(e){ toast(e.message); }
+}
+
+function openQuickTopup(){
+  const u=STATE.user;
+  const packs=(CATALOG.packs||[]).map(p=>{
+    const oneDone = p.one_time && u.starter_bought; const bpDone = p.is_bp && u.bp_premium;
+    if(oneDone || bpDone) return '';
+    return `<div class="shop-item" style="${p.featured?'border-color:rgba(250,204,21,.45)':''}">
+      <div><div style="font-weight:900;font-size:12.5px">${esc(lang()==='en'?p.title_en:p.title_ru)}</div>
+      <div class="sub" style="color:var(--muted)">${esc(lang()==='en'?p.desc_en:p.desc_ru)}</div></div>
+      <button class="btn btn-blue btn-sm" onclick="closeModal();buyPack('${p.key}')">⭐ ${p.stars}</button>
+    </div>`;
+  }).join('');
+  openModal(`<h3 style="margin:0 0 8px">💎 ${t('Пополнение алмазов (Telegram Stars)','Top Up Diamonds (Telegram Stars)')}</h3>
+    ${packs}<button class="btn btn-ghost" style="width:100%;margin-top:4px" onclick="closeModal()">${t('Закрыть','Close')}</button>`);
+}
+
 function openItemModal(k){
   const it=CATALOG.items[k]; const ow=ownedMap()[k];
-  openModal(`<div style="text-align:center"><span class="tag ${it.stars_rank===5?'tag-gold':(it.stars_rank===4?'tag-epic':'')}">${it.is_nft?'REAL TELEGRAM NFT':'3D COLLECTIBLE'}</span>
+  openModal(`<div style="text-align:center"><span class="tag ${it.stars_rank===5?'tag-gold':(it.stars_rank===4?'tag-epic':'')}">${it.is_nft?t('ПОДАРОК TELEGRAM','TELEGRAM GIFT'):t('3D КАРТА','3D CARD')}</span>
     <h2 style="margin:8px 0 4px">${esc(itemName(it))}</h2>
     <div id="modalLottie" style="width:128px;height:128px;margin:4px auto;display:flex;align-items:center;justify-content:center"><img src="${it.image_url}" style="width:120px;height:120px;object-fit:contain"></div>
     <p style="font-size:12px;color:var(--muted)">${esc((lang()==='en'?it.lore_en:it.lore_ru)||'')}</p>
@@ -1159,8 +1231,8 @@ function renderShop(){
     return subTabs + `<div class="card"><div class="sec-h"><h3>✨ ${t('Обмен Искр на Алмазы 💎','Convert Sparks to 💎')}</h3><span class="tag tag-gold">✨ ${u.sparks}</span></div>${offers}</div>`;
   }
   const blessCard = u.blessing_days_left > 0
-    ? `<div class="card" style="border-color:rgba(56,189,248,.5)"><div class="sec-h"><h3>🌙 ${t('Благословение активно:','Blessing:')} ${u.blessing_days_left} ${t('дн.','d')}</h3>
-       ${u.can_claim_blessing ? `<button class="btn btn-blue btn-sm" onclick="claimBlessing()">+90 💎</button>` : `<span class="tag tag-green">✅ ${t('Забрано','Claimed')}</span>`}</div></div>` : '';
+    ? `<div class="card" style="border-color:rgba(56,189,248,.5)"><div class="sec-h"><h3>🌙 ${t('Абонемент активен:','Pass active:')} ${u.blessing_days_left} ${t('дн.','d')}</h3>
+       ${u.can_claim_blessing ? `<button class="btn btn-blue btn-sm" onclick="claimBlessing()">+75 💎</button>` : `<span class="tag tag-green">✅ ${t('Забрано','Claimed')}</span>`}</div></div>` : '';
   const packs=(CATALOG.packs||[]).map(p=>{
     const oneDone = p.one_time && u.starter_bought; const bpDone = p.is_bp && u.bp_premium; const disabled = oneDone || bpDone;
     const tag = lang()==='en'?p.tag_en:p.tag_ru;
@@ -1168,11 +1240,11 @@ function renderShop(){
       <div class="sub" style="color:var(--muted);margin-top:2px">${esc(lang()==='en'?p.desc_en:p.desc_ru)}</div></div>
       <button class="btn ${disabled?'btn-ghost':'btn-blue'} btn-sm" ${disabled?'disabled':''} onclick="buyPack('${p.key}')">${oneDone||bpDone?'✅':`⭐ ${p.stars}`}</button></div>`;
   }).join('');
-  return subTabs + blessCard + `<div class="card"><div class="sec-h"><h3>⭐ ${t('Алмазы Призыва и Пропуска','Diamonds & Passes')}</h3></div>${packs}</div>`;
+  return subTabs + blessCard + `<div class="card"><div class="sec-h"><h3>⭐ ${t('Пакеты алмазов (Telegram Stars)','Diamonds & Passes')}</h3></div>${packs}</div>`;
 }
 
 async function buySpark(key){ try{ const r=await api('/api/spark_shop/buy','POST',{offer_key:key}); STATE=r; SFX.win3(); toast(t('Обмен выполнен!','Done!')); renderAll(); }catch(e){toast(e.message)} }
-async function claimBlessing(){ try{ const r=await api('/api/blessing/claim','POST',{}); STATE=r; SFX.win3(); toast('+90 💎!'); renderAll(); }catch(e){toast(e.message)} }
+async function claimBlessing(){ try{ const r=await api('/api/blessing/claim','POST',{}); STATE=r; SFX.win3(); toast('+75 💎!'); renderAll(); }catch(e){toast(e.message)} }
 async function buyPack(packKey){ try{ const r=await api('/api/invoice','POST',{pack_key:packKey}); if(tg&&tg.openInvoice){tg.openInvoice(r.invoice_link,async s=>{if(s==='paid'){toast(t('Оплата прошла!','Paid!'));await loadAll();}});} else window.open(r.invoice_link,'_blank'); }catch(e){toast(e.message)} }
 
 function renderTopTab(){
@@ -1193,18 +1265,18 @@ function renderTopTab(){
   return `
     <div class="card"><div class="sec-h"><h3>👤 ${t('Профиль','Profile')}</h3><button class="btn btn-green btn-sm" onclick="shareInvite('${shareUrl}')">👥 ${t('Друг (+15✨ / 5%💎)','Invite')}</button></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"><div><div class="sub">${t('Рамка','Frame')}</div>${frameSel}</div><div><div class="sub">${t('Титул','Title')}</div>${titleSel}</div></div>
-      <div class="btn-row"><button class="btn ${u.can_daily_12h?'btn-blue':'btn-ghost'} btn-sm" ${u.can_daily_12h?'':'disabled'} onclick="claimDaily12()">${u.can_daily_12h?'🎁 +40💎 +20✨ (12ч)':`⏳ ${fmtLeft(u.next_daily_in_sec)}`}</button>
+      <div class="btn-row"><button class="btn ${u.can_daily_12h?'btn-blue':'btn-ghost'} btn-sm" ${u.can_daily_12h?'':'disabled'} onclick="claimDaily12()">${u.can_daily_12h?'🎁 +15💎 +15✨ (12ч)':`⏳ ${fmtLeft(u.next_daily_in_sec)}`}</button>
         <button class="btn ${u.can_streak?'btn-gold':'btn-ghost'} btn-sm" ${u.can_streak?'':'disabled'} onclick="claimStreak()">${u.can_streak?`🔥 ${t('День #'+(u.streak_day%7+1),'Streak Day')}`:`✅ ${t('Серия:','Streak:')} ${u.streak_day}/7`}</button></div>
       <div class="streak-row">${streakDays}</div></div>
     ${ch.channel_id && ch.tma_enabled && !u.channel_sub_claimed ? `<div class="card" style="border-color:rgba(56,189,248,.45)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div style="font-weight:900;font-size:13px">📢 ${esc(ch.channel_title||'GiftBox Live')}</div><div class="sub">+80 💎 +40 ✨</div></div><div style="display:flex;gap:6px">${ch.channel_url?`<a class="btn btn-ghost btn-sm" href="${esc(ch.channel_url)}" target="_blank">${t('Канал','Join')}</a>`:''}<button class="btn btn-blue btn-sm" onclick="claimSub()">✅</button></div></div></div>`:''}
     ${gw ? `<div class="card" style="border-color:rgba(250,204,21,.45)"><div class="sec-h"><h3>🎉 ${t('Розыгрыш','Giveaway')} ${gw.prize_count}×${gw.crystals}💎</h3><span class="tag">${gw.participants}</span></div><button class="btn ${gw.joined?'btn-ghost':'btn-gold'} btn-sm" style="width:100%" onclick="joinGw()">${gw.joined?`✅ ${t('Билетов:','Tickets:')} ${gw.my_tickets}`:`🎉 ${t('Участвовать','Join')}`}</button></div>`:''}
     <div class="card"><div class="sec-h"><h3>🎟 ${t('Промокод','Promo Code')}</h3></div><div style="display:flex;gap:7px"><input class="input" id="promoInp" placeholder="START45 / WISH120"><button class="btn btn-blue btn-sm" onclick="redeemPromo()">OK</button></div></div>
-    <div class="card"><div class="sec-h"><h3>🏆 ${t('Зал Славы (CP)','Hall of Fame (CP)')}</h3><button class="btn btn-ghost btn-sm" onclick="loadLeaderboard()">🔄</button></div>${lbRows}</div>`;
+    <div class="card"><div class="sec-h"><h3>🏆 ${t('Рейтинг коллекционеров','Leaderboard')}</h3><button class="btn btn-ghost btn-sm" onclick="loadLeaderboard()">🔄</button></div>${lbRows}</div>`;
 }
 
 function shareInvite(url){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url,'_blank'); }
 async function applyCosmetics(){ const frame=document.getElementById('eqFrame')?.value||''; const title=document.getElementById('eqTitle')?.value||''; try{ STATE=await api('/api/profile/equip','POST',{frame,title,showcase_item:STATE.user.showcase_item||''}); toast(t('Сохранено!','Saved!')); renderAll(); }catch(e){toast(e.message)} }
-async function claimDaily12(){ try{ STATE=await api('/api/daily','POST',{}); SFX.win3(); toast('+40 💎 +20 ✨!'); renderAll(); }catch(e){toast(e.message)} }
+async function claimDaily12(){ try{ STATE=await api('/api/daily','POST',{}); SFX.win3(); toast('+15 💎 +15 ✨!'); renderAll(); }catch(e){toast(e.message)} }
 async function claimStreak(){ try{ const r=await api('/api/streak','POST',{}); STATE=r; SFX.win3(); toast(`+${r.reward.crystals} 💎!`); renderAll(); }catch(e){toast(e.message)} }
 async function claimSub(){ try{ const r=await api('/api/claim_channel_sub','POST',{}); STATE=r; SFX.win3(); toast(`+${r.reward.crystals} 💎!`); renderAll(); }catch(e){toast(e.message)} }
 async function joinGw(){ try{ const r=await api('/api/join_giveaway','POST',{}); STATE=r; SFX.win3(); toast(t('Участвуешь!','Joined!')); renderAll(); }catch(e){toast(e.message)} }
