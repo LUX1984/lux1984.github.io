@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>GiftBox v10.1 • Кейсы, Мины, Иксы, Апгрейд и NFT</title>
+  <title>GiftBox v10.2 • Кейсы, Мины, Иксы, Апгрейд и NFT</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="./lottie.min.js"></script>
   <style>
@@ -1736,6 +1736,20 @@ function setUpgMultFlt(f){
 }
 function jumpToWheel(invId){ UPG_SRC='inv'; UPG_INV_ID=invId; goTab('games'); setGameMode('wheel'); setUpgSrc('inv'); }
 
+function selectUpgTarget(key){
+  if (UPG_SPINNING) return;
+  const t = CATALOG?.items?.[key];
+  const maxM = CATALOG?.upgrade_config?.max_mult || 20;
+  if (t && UPG_SRC === 'bal'){
+    const inp = document.getElementById('upgBetInp');
+    const cur = Number(inp.value) || 0;
+    const minNeed = Math.max(50, Math.ceil(t.value_crystals / maxM));
+    if (cur < minNeed) inp.value = minNeed;
+  }
+  UPG_TARGET = key;
+  renderUpgradeWheel();
+}
+
 function renderUpgradeWheel(){
   if (!CATALOG) return;
   const inv = (STATE?.inventory||[]).filter(x=>x.status==='in_collection');
@@ -1752,9 +1766,14 @@ function renderUpgradeWheel(){
   }
   const stake = UPG_SRC==='bal' ? Math.max(0, Number(document.getElementById('upgBetInp').value)||0)
     : (inv.find(x=>x.id===UPG_INV_ID)?.sell_crystals || 0);
-  const factor = UPG_SRC==='inv' ? 0.86 : 0.80;
+  const maxM = CATALOG.upgrade_config?.max_mult || 20;
+  const factor = UPG_SRC==='inv' ? (CATALOG.upgrade_config?.inv_factor || 0.85) : (CATALOG.upgrade_config?.bal_factor || 0.58);
 
-  let targets = (CATALOG.upgrade_targets||[]).map(k=>CATALOG.items[k]).filter(it=>it && it.value_crystals > stake);
+  let targets = (CATALOG.upgrade_targets||[]).map(k=>CATALOG.items[k]).filter(it=>{
+    if (!it || it.value_crystals <= stake) return false;
+    if (UPG_SRC === 'inv' && stake > 0 && it.value_crystals > stake * maxM) return false;
+    return true;
+  });
   if (UPG_MULT_FLT !== 'all'){
     targets = targets.filter(t=>{
       const ratio = t.value_crystals / Math.max(1, stake);
@@ -1766,17 +1785,27 @@ function renderUpgradeWheel(){
   if (!targets.some(t=>t.key===UPG_TARGET)) UPG_TARGET = targets[0]?.key || '';
 
   document.getElementById('wheelTargetStrip').innerHTML = targets.length ? targets.map(t=>{
-    const pct = stake >= 50 ? Math.min(75, Math.max(1, Math.round((stake / t.value_crystals) * factor * 1000) / 10)) : 0;
-    return `<div class="up-item ${t.key===UPG_TARGET?'sel':''}" onclick="if(!UPG_SPINNING){UPG_TARGET='${t.key}';renderUpgradeWheel()}">
+    const minNeed = Math.max(50, Math.ceil(t.value_crystals / maxM));
+    const tooLow = (UPG_SRC === 'bal' && t.value_crystals > stake * maxM);
+    const effStake = tooLow ? minNeed : stake;
+    const pct = effStake >= 50 ? Math.min(75, Math.round((effStake / t.value_crystals) * factor * 1000) / 10) : 0;
+    const subLbl = tooLow
+      ? `<div style="font-size:9px;color:#fbbf24;font-weight:800">от ${fmtNum(minNeed)}💎 (${pct}%)</div>`
+      : `<div style="font-size:9.5px;color:var(--green);font-weight:900">${pct}%</div>`;
+    return `<div class="up-item ${t.key===UPG_TARGET?'sel':''}" onclick="selectUpgTarget('${t.key}')">
       <img src="${t.image_url}" alt="">
       <div style="font-size:9.5px;font-weight:800;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.name_ru)}</div>
       <div style="font-size:9.5px;color:var(--gold);font-weight:900">${t.stars_ref}⭐</div>
-      <div style="font-size:9.5px;color:var(--green);font-weight:900">${pct}%</div>
+      ${subLbl}
     </div>`;
   }).join('') : `<div style="font-size:11px;color:var(--muted);padding:8px">Нет целей для выбранного фильтра/ставки</div>`;
 
   const tgt = CATALOG.items[UPG_TARGET];
-  const pct = (tgt && stake >= 50 && tgt.value_crystals > stake) ? Math.min(75, Math.max(1, Math.round((stake / tgt.value_crystals) * factor * 1000) / 10)) : 0;
+  const minForTgt = tgt ? Math.max(50, Math.ceil(tgt.value_crystals / maxM)) : 50;
+  const overMult = Boolean(tgt && stake > 0 && tgt.value_crystals > stake * maxM);
+  const pct = (tgt && stake >= 50 && tgt.value_crystals > stake && !overMult)
+    ? Math.min(75, Math.round((stake / tgt.value_crystals) * factor * 1000) / 10)
+    : 0;
   const winDeg = (pct / 100) * 360;
   const rotor = document.getElementById('wheelRotor');
   if (rotor && !UPG_SPINNING){
@@ -1790,8 +1819,9 @@ function renderUpgradeWheel(){
     : `<div style="font-size:11px;color:var(--muted)">Выбери цель</div>`;
 
   const btn = document.getElementById('wheelSpinBtn');
-  btn.disabled = UPG_SPINNING || !tgt || stake < 50;
-  btn.textContent = tgt ? `🎡 Крутить: ${fmtNum(stake)} 💎 → ${tgt.name_ru} (${pct.toFixed(1)}%)` : 'Выбери цель';
+  btn.disabled = UPG_SPINNING || !tgt || stake < 50 || overMult;
+  btn.textContent = !tgt ? 'Выбери цель'
+    : (overMult ? `Минимум ${fmtNum(minForTgt)} 💎 для x${maxM}` : `🎡 Крутить: ${fmtNum(stake)} 💎 → ${tgt.name_ru} (${pct.toFixed(1)}%)`);
 }
 
 async function spinUpgradeWheel(){
