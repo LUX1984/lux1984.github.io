@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>GiftBox v10 • Кейсы, Мины, Иксы, Апгрейд и NFT</title>
+  <title>GiftBox v10.1 • Кейсы, Мины, Иксы, Апгрейд и NFT</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="./lottie.min.js"></script>
   <style>
     :root{
       --bg:#05070e;--glass:rgba(15,23,42,.80);--glass2:rgba(8,12,24,.94);
@@ -37,12 +37,14 @@
       margin:0 -11px 6px;background:rgba(6,9,19,.94);border-bottom:1px solid var(--border);
       overflow:hidden;white-space:nowrap;padding:5px 0;backdrop-filter:blur(10px);cursor:pointer;
     }
-    .ticker-track{display:inline-flex;gap:10px;padding-left:100%;animation:ticker 34s linear infinite}
-    @keyframes ticker{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-100%,0,0)}}
+    .ticker-track{display:flex;width:max-content;gap:8px;padding:0 4px;animation:ticker 38s linear infinite;will-change:transform}
+    @keyframes ticker{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
     .tick-pill{
-      display:inline-flex;align-items:center;gap:5px;background:rgba(30,41,59,.74);
+      display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;background:rgba(30,41,59,.78);
       border:1px solid var(--border);border-radius:999px;padding:2px 9px 2px 4px;font-size:10.5px;color:#e2e8f0;
     }
+    .tick-img{width:17px;height:17px;border-radius:50%;object-fit:contain;flex:0 0 auto;background:rgba(15,23,42,.85)}
+    .tick-stars{color:var(--gold);font-weight:900;font-size:10px}
     .tick-pill img{width:18px;height:18px;object-fit:contain;border-radius:5px}
     .tick-st{color:var(--gold);font-weight:800}
 
@@ -208,16 +210,19 @@
     }
     .gtab.active{border-color:var(--gold);color:#090d16;background:linear-gradient(135deg,#facc15,#f97316)}
 
-    /* Mines 5x5 v4.0 */
-    .mines-ladder{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:none}
+    /* Mines 5x5 v10.1 */
+    .mines-board-card{
+      background:linear-gradient(180deg,rgba(15,23,42,.88),rgba(5,8,18,.97));
+      border:1px solid rgba(56,189,248,.28);border-radius:16px;padding:9px;margin-bottom:10px;
+      box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 0 24px rgba(0,0,0,.55);
+    }
+    .mines-ladder{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none;border-bottom:1px solid rgba(148,163,184,.14)}
     .mines-ladder::-webkit-scrollbar{display:none}
-    .mlad-pill{flex:0 0 auto;background:rgba(15,23,42,.86);border:1px solid var(--border);border-radius:9px;padding:4px 8px;text-align:center;font-size:10px;color:var(--muted)}
+    .mlad-pill{flex:0 0 auto;background:rgba(15,23,42,.90);border:1px solid var(--border);border-radius:9px;padding:4px 8px;text-align:center;font-size:10px;color:var(--muted)}
     .mlad-pill.cur{border-color:var(--green);background:rgba(16,185,129,.20);color:#ecfdf5;font-weight:900}
     .mlad-pill.nxt{border-color:var(--gold);color:var(--gold);font-weight:800}
     .mines-grid{
-      display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:340px;margin:0 auto 10px;
-      padding:9px;border-radius:16px;background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(5,8,18,.98));
-      border:1px solid rgba(56,189,248,.28);box-shadow:inset 0 0 24px rgba(0,0,0,.65);
+      display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:340px;margin:0 auto;
     }
     .mcell{
       aspect-ratio:1;border-radius:11px;border:1.5px solid rgba(148,163,184,.24);
@@ -225,12 +230,16 @@
       display:flex;align-items:center;justify-content:center;font-size:21px;cursor:pointer;
       box-shadow:0 4px 10px rgba(0,0,0,.35);transition:transform .12s,border-color .18s,background .18s;user-select:none;
     }
-    .mcell.armed{border-color:rgba(56,189,248,.48)}
-    .mcell.armed:active{transform:scale(.92)}
+    .mcell.ready{
+      border-color:rgba(56,189,248,.34);
+      background:linear-gradient(155deg,rgba(30,41,59,.96),rgba(15,23,42,.98));
+      box-shadow:0 4px 12px rgba(0,0,0,.42),inset 0 1px 0 rgba(148,163,184,.16);
+    }
+    .mcell.ready:active,.mcell.armed:active{transform:scale(.92)}
+    .mcell.armed{border-color:rgba(56,189,248,.58);box-shadow:0 0 12px rgba(56,189,248,.18)}
     .mcell.gem{border-color:#34d399;background:radial-gradient(circle,rgba(52,211,153,.32),rgba(6,78,59,.88));box-shadow:0 0 14px rgba(52,211,153,.35);animation:popIn .22s ease-out}
     .mcell.boom{border-color:#fb7185;background:radial-gradient(circle,rgba(244,63,94,.45),rgba(76,5,25,.92));box-shadow:0 0 18px rgba(244,63,94,.5);animation:shake .36s ease-in-out}
     .mcell.reveal-bomb{opacity:.65;border-color:rgba(251,113,133,.35);background:rgba(30,15,24,.82)}
-    .mcell.dim{opacity:.48;cursor:default}
     @keyframes popIn{0%{transform:scale(.65)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 
     /* Crash Canvas Stage */
@@ -347,10 +356,11 @@
     .bnav button.active{color:var(--gold)}
     .bnav svg{width:19px;height:19px}
     .nav-badge{
-      position:absolute;top:1px;right:12%;background:var(--gold);color:#090d16;font-size:8px;
-      font-weight:900;padding:1px 4.5px;border-radius:999px;display:none;
+      position:absolute;top:2px;right:7px;background:var(--gold);color:#090d16;font-size:7px;
+      font-weight:900;padding:1px 4px;line-height:1.15;border-radius:999px;pointer-events:none;
+      box-shadow:0 2px 5px rgba(0,0,0,.45);display:none;
     }
-    .nav-badge.hot{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;display:block}
+    .nav-badge.hot{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;letter-spacing:.03em;display:block}
 
     /* Modals & Multi10 Reel Wall */
     .overlay{
@@ -508,12 +518,14 @@
 
     <!-- MINES 5x5 -->
     <div id="gview-mines">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:0 2px 6px">
-        <strong style="font-size:13px">💣 Мины 5×5 (до x250)</strong>
-        <span id="minesStatusLbl" style="font-size:11px;font-weight:800;color:var(--green)">Готов к старту</span>
+      <div class="mines-board-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:0 2px 6px">
+          <strong style="font-size:13px">💣 Мины 5×5 (до x250)</strong>
+          <span id="minesStatusLbl" style="font-size:11px;font-weight:800;color:var(--green)">Готов к старту</span>
+        </div>
+        <div class="mines-ladder" id="minesLadder"></div>
+        <div class="mines-grid" id="minesGrid"></div>
       </div>
-      <div class="mines-ladder" id="minesLadder"></div>
-      <div class="mines-grid" id="minesGrid"></div>
       <div class="mini-box" id="minesControls"></div>
     </div>
 
@@ -719,7 +731,7 @@
       <span>Кейсы</span>
     </button>
     <button id="nav-games" onclick="goTab('games')">
-      <span class="nav-badge hot">4 ИГРЫ</span>
+      <span class="nav-badge hot">HOT</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
       <span>Игры</span>
     </button>
@@ -853,19 +865,124 @@ function showToast(msg, isErr=false){
 }
 
 // ── Visual & Lottie Helpers ──
+const LOTTIE_DATA_CACHE = {};
+const LOTTIE_INFLIGHT = {};
+const FRAGMENT_THUMB_CACHE = {};
+let FRAG_HYDRATE_STARTED = false;
+
+function cloneLottie(d){
+  if (typeof structuredClone === 'function') return structuredClone(d);
+  return JSON.parse(JSON.stringify(d));
+}
+function stripFragmentLayers(rawData, lottieUrl){
+  if (!rawData || typeof rawData !== 'object') return rawData;
+  const cloned = cloneLottie(rawData);
+  if (lottieUrl && lottieUrl.includes('fragment.com') && Array.isArray(cloned.layers)){
+    const kept = cloned.layers.filter(ly => !/^(background|pattern|color\s*icon)\b/i.test(String(ly?.nm || '').trim()));
+    if (kept.length > 0) cloned.layers = kept;
+  }
+  return cloned;
+}
+function fetchCleanLottie(lottieUrl){
+  if (!lottieUrl) return Promise.resolve(null);
+  if (LOTTIE_DATA_CACHE[lottieUrl]) return Promise.resolve(cloneLottie(LOTTIE_DATA_CACHE[lottieUrl]));
+  if (!LOTTIE_INFLIGHT[lottieUrl]){
+    LOTTIE_INFLIGHT[lottieUrl] = fetch(lottieUrl, {mode:'cors'})
+      .then(r => r.ok ? r.json() : null)
+      .then(raw => {
+        if (!raw) return null;
+        const clean = stripFragmentLayers(raw, lottieUrl);
+        LOTTIE_DATA_CACHE[lottieUrl] = clean;
+        return clean;
+      })
+      .catch(() => null)
+      .finally(() => { delete LOTTIE_INFLIGHT[lottieUrl]; });
+  }
+  return LOTTIE_INFLIGHT[lottieUrl].then(d => d ? cloneLottie(d) : null);
+}
+async function renderTransparentSvgBlob(animationData){
+  return new Promise(resolve => {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:128px;height:128px;pointer-events:none;opacity:0';
+    document.body.appendChild(box);
+    let done = false, anim = null;
+    const finish = (url) => {
+      if (done) return; done = true;
+      try{ if (anim) anim.destroy(); }catch(e){}
+      try{ box.remove(); }catch(e){}
+      resolve(url || null);
+    };
+    const tm = setTimeout(() => finish(null), 2500);
+    try {
+      anim = window.lottie.loadAnimation({container:box, renderer:'svg', loop:false, autoplay:false, animationData});
+      anim.addEventListener('DOMLoaded', () => {
+        try {
+          const f = Math.min(18, Math.max(0, Math.floor((anim.totalFrames || 1) / 4)));
+          anim.goToAndStop(f, true);
+          const svgEl = box.querySelector('svg');
+          if (!svgEl || !svgEl.querySelector('path,polygon,circle,rect,ellipse')) { clearTimeout(tm); return finish(null); }
+          if (!svgEl.getAttribute('xmlns')) svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+          if (!svgEl.getAttribute('xmlns:xlink')) svgEl.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+          const xml = new XMLSerializer().serializeToString(svgEl);
+          const blobUrl = URL.createObjectURL(new Blob([xml], {type:'image/svg+xml'}));
+          const probe = new Image();
+          probe.onload = () => {
+            clearTimeout(tm);
+            if (probe.naturalWidth > 0) finish(blobUrl);
+            else { URL.revokeObjectURL(blobUrl); finish(null); }
+          };
+          probe.onerror = () => { clearTimeout(tm); URL.revokeObjectURL(blobUrl); finish(null); };
+          probe.src = blobUrl;
+        } catch(e){ clearTimeout(tm); finish(null); }
+      });
+    } catch(e){ clearTimeout(tm); finish(null); }
+  });
+}
+function scheduleFragmentHydration(){
+  if (FRAG_HYDRATE_STARTED || !window.lottie || !CATALOG?.items) return;
+  FRAG_HYDRATE_STARTED = true;
+  const items = Object.values(CATALOG.items).filter(it => it && it.lottie_url && it.lottie_url.includes('fragment.com') && it.image_url && !it.image_url.startsWith('blob:'));
+  let idx = 0;
+  const worker = async () => {
+    while (idx < items.length){
+      const it = items[idx++];
+      const origUrl = it.image_url;
+      if (FRAGMENT_THUMB_CACHE[origUrl]){ it.image_url = FRAGMENT_THUMB_CACHE[origUrl]; continue; }
+      const animData = await fetchCleanLottie(it.lottie_url);
+      if (!animData) continue;
+      const blobUrl = await renderTransparentSvgBlob(animData);
+      if (!blobUrl) continue;
+      FRAGMENT_THUMB_CACHE[origUrl] = blobUrl;
+      it.image_url = blobUrl;
+      document.querySelectorAll('img').forEach(img => {
+        if (img.getAttribute('src') === origUrl || img.src === origUrl) img.src = blobUrl;
+      });
+    }
+  };
+  Promise.all([worker(), worker(), worker()]).catch(()=>{});
+}
 function mountLottie(container, itemKey){
   if (!container || !CATALOG || !CATALOG.items) return null;
   const it = CATALOG.items[itemKey];
   if (!it) return null;
+  const reqId = (container._lreq = (container._lreq || 0) + 1);
   if (container._lottie){ try{container._lottie.destroy();}catch(e){} container._lottie = null; }
-  container.innerHTML = `<img src="${it.image_url}" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:12px">`;
+  const imgSrc = FRAGMENT_THUMB_CACHE[it.image_url] || it.image_url;
+  container.innerHTML = `<img src="${imgSrc}" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:12px">`;
   if (!window.lottie || !it.lottie_url) return null;
-  const host = document.createElement('div');
-  host.style.cssText = 'width:100%;height:100%';
-  const anim = window.lottie.loadAnimation({container:host, renderer:'svg', loop:true, autoplay:true, path:it.lottie_url});
-  anim.addEventListener('DOMLoaded', ()=>{ if (container.isConnected){ container.innerHTML=''; container.appendChild(host); }});
-  container._lottie = anim;
-  return anim;
+  fetchCleanLottie(it.lottie_url).then(animationData => {
+    if (!animationData || reqId !== container._lreq || !container.isConnected) return;
+    const host = document.createElement('div');
+    host.style.cssText = 'width:100%;height:100%';
+    const anim = window.lottie.loadAnimation({container:host, renderer:'svg', loop:true, autoplay:true, animationData});
+    anim.addEventListener('DOMLoaded', ()=>{
+      if (reqId === container._lreq && container.isConnected){ container.innerHTML=''; container.appendChild(host); }
+      else { try{anim.destroy();}catch(e){} }
+    });
+    if (container._lottie && container._lottie !== anim){ try{container._lottie.destroy();}catch(e){} }
+    container._lottie = anim;
+  });
+  return { destroy(){ container._lreq = (container._lreq || 0) + 1; if (container._lottie){ try{container._lottie.destroy();}catch(e){} container._lottie = null; } } };
 }
 
 // ── Navigation ──
@@ -913,6 +1030,7 @@ function applyState(res){
 }
 function renderAll(){
   if (!CATALOG) return;
+  scheduleFragmentHydration();
   const u = STATE?.user || {crystals:0, rank:1, power_score:0, can_daily_12h:true, next_daily_in_sec:0, pity_map:{}, ref_count:0};
   document.getElementById('balCry').textContent = fmtNum(u.crystals);
   document.getElementById('hdrRank').textContent = `Рейтинг #${u.rank||1} · ⭐ ${fmtNum(u.power_score||0)}`;
@@ -939,8 +1057,16 @@ function renderAll(){
 function renderTicker(){
   const feed = STATE?.feed || [];
   if (!feed.length) return;
-  const pills = feed.map(f=>`<span class="tick-pill">${f.emoji} <b>${esc(f.item_name_ru)}</b> <span class="tick-st">· ${esc(f.masked_name)}</span></span>`).join('');
-  document.getElementById('ticker').innerHTML = pills + pills;
+  const makePill = (f) => {
+    const it = CATALOG?.items?.[f.item_key];
+    const ico = (it && it.image_url) ? `<img class="tick-img" src="${it.image_url}" alt="">` : (f.emoji || '🎁');
+    const st = (f.stars_ref && Number(f.stars_ref) > 0) ? `<span class="tick-stars">${f.stars_ref}⭐</span>` : '';
+    return `<span class="tick-pill">${ico}<b>${esc(f.item_name_ru)}</b>${st}<span class="tick-st">· ${esc(f.masked_name)}</span></span>`;
+  };
+  let list = feed.slice();
+  while (list.length < 8) list = list.concat(feed);
+  const half = list.map(makePill).join('');
+  document.getElementById('ticker').innerHTML = half + half;
 }
 
 // ── TAB 1: CASES + HERO LOTTIE + IDLE REEL ──
@@ -1393,8 +1519,8 @@ function renderMinesGame(override){
     if (i === hitCell) cells += `<div class="mcell boom">💥</div>`;
     else if (rev.has(i)) cells += `<div class="mcell gem">💎</div>`;
     else if (bombs.has(i)) cells += `<div class="mcell reveal-bomb">💣</div>`;
-    else if (active) cells += `<div class="mcell armed" onclick="pickMine(${i})"><span style="font-size:14px;color:rgba(56,189,248,.6)">✦</span></div>`;
-    else cells += `<div class="mcell dim"><span style="font-size:13px;color:rgba(148,163,184,.35)">✦</span></div>`;
+    else if (active) cells += `<div class="mcell armed" onclick="pickMine(${i})"><span style="font-size:15px;color:rgba(56,189,248,.82)">✦</span></div>`;
+    else cells += `<div class="mcell ready" onclick="startAndPickMine(${i})"><span style="font-size:15px;color:rgba(56,189,248,.78)">✦</span></div>`;
   }
   document.getElementById('minesGrid').innerHTML = cells;
 
@@ -1428,15 +1554,26 @@ async function startMines(){
   try{ const r = await api('/api/mines/start','POST',{bet:MINES_BET, mines_count:MINES_CNT}); STATE=r; beep(520,0.08); haptic('light'); renderAll(); }
   catch(e){ showToast(e.message, true); } finally{ MINES_BUSY=false; }
 }
+function applyMinePickOutcome(r){
+  MINES_LAST = r.mines_game; STATE = r;
+  if (r.mines_game.hit_bomb){ beep(130,0.3,'sawtooth',0.14); haptic('err'); showToast('💥 Бабах! Попалась мина!', true); }
+  else if (r.mines_game.status==='cashed_out'){ confettiBurst(42); beep(900,0.22); haptic('ok'); showToast(`🏆 Поле чисто! +${fmtNum(r.mines_game.payout)} 💎!`); }
+  else { beep(640 + r.mines_game.steps*55, 0.06); haptic('tick'); }
+  renderAll();
+}
+async function startAndPickMine(cell){
+  if (MINES_BUSY) return; MINES_BUSY=true; MINES_LAST=null;
+  try{
+    STATE = await api('/api/mines/start','POST',{bet:MINES_BET, mines_count:MINES_CNT});
+    const r = await api('/api/mines/pick','POST',{cell});
+    applyMinePickOutcome(r);
+  }catch(e){ showToast(e.message, true); renderAll(); } finally{ MINES_BUSY=false; }
+}
 async function pickMine(cell){
   if (MINES_BUSY) return; MINES_BUSY=true;
   try{
     const r = await api('/api/mines/pick','POST',{cell});
-    MINES_LAST = r.mines_game; STATE = r;
-    if (r.mines_game.hit_bomb){ beep(130,0.3,'sawtooth',0.14); haptic('err'); showToast('💥 Бабах! Попалась мина!', true); }
-    else if (r.mines_game.status==='cashed_out'){ confettiBurst(42); beep(900,0.22); haptic('ok'); showToast(`🏆 Поле чисто! +${fmtNum(r.mines_game.payout)} 💎!`); }
-    else { beep(640 + r.mines_game.steps*55, 0.06); haptic('tick'); }
-    renderAll();
+    applyMinePickOutcome(r);
   }catch(e){ showToast(e.message, true); } finally{ MINES_BUSY=false; }
 }
 async function cashoutMines(){
