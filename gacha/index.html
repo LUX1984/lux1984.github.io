@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>GiftBox v10.2 • Кейсы, Мины, Иксы, Апгрейд и NFT</title>
+  <title>GiftBox v11.0 • Казино, Кейсы, Мины, Кости и NFT</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="./lottie.min.js"></script>
   <style>
@@ -202,13 +202,65 @@
     .sm-btn.sec{background:rgba(30,41,59,.90);border:1px solid var(--border);color:#e2e8f0}
     .sm-btn:disabled{opacity:.45;cursor:not-allowed}
 
-    /* Games Hub 4-mode Bar */
-    .game-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+    /* Mega Jackpot Live Banner + VIP Card */
+    .jackpot-bar{
+      position:relative;overflow:hidden;margin:0 0 9px;padding:8px 11px;border-radius:14px;cursor:pointer;
+      background:linear-gradient(125deg,rgba(250,204,21,.20),rgba(234,88,12,.14),rgba(15,23,42,.92));
+      border:1px solid rgba(250,204,21,.52);box-shadow:0 6px 20px rgba(234,179,8,.16);
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+    }
+    .jackpot-bar::after{
+      content:"";position:absolute;top:-50%;left:-45%;width:35%;height:200%;transform:rotate(25deg);
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+      animation:jpShine 4.5s ease-in-out infinite;pointer-events:none;
+    }
+    @keyframes jpShine{0%{left:-45%}45%,100%{left:125%}}
+    .jp-live{display:inline-block;background:#10b981;color:#052e16;font-size:8px;font-weight:950;padding:1px 5px;border-radius:999px;vertical-align:middle;margin-left:3px}
+    .jp-amt{font-size:15px;font-weight:950;color:#fde047;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(250,204,21,.45)}
+    .vip-bar{height:7px;background:#020617;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.08);margin:6px 0}
+    .vip-fill{height:100%;background:linear-gradient(90deg,#a855f7,#facc15);transition:width .4s}
+
+    /* Games Hub 6-mode 3x2 Casino Bar */
+    .game-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
     .gtab{
-      background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:9px 3px;
+      background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:9px 4px;
       text-align:center;font-size:11px;font-weight:900;color:var(--muted);cursor:pointer;white-space:nowrap;
     }
-    .gtab.active{border-color:var(--gold);color:#090d16;background:linear-gradient(135deg,#facc15,#f97316)}
+    .gtab.active{border-color:var(--gold);color:#090d16;background:linear-gradient(135deg,#facc15,#f97316);box-shadow:0 4px 14px rgba(249,115,22,.28)}
+
+    /* Casino Dice, Coin Flip & Daily Fortune Wheel */
+    .dice-stage{
+      background:radial-gradient(circle at 50% 45%,rgba(56,189,248,.16),#040713 78%);
+      border:1px solid rgba(56,189,248,.32);border-radius:16px;padding:16px 12px;margin-bottom:10px;text-align:center;
+      box-shadow:inset 0 0 28px rgba(0,0,0,.65);
+    }
+    .dice-num{font-size:44px;font-weight:950;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05}
+    .dice-slider{width:100%;accent-color:#facc15;cursor:pointer;height:8px;margin:8px 0}
+    .coin-stage{
+      perspective:700px;background:radial-gradient(circle at 50% 45%,rgba(250,204,21,.15),#040713 78%);
+      border:1px solid rgba(250,204,21,.34);border-radius:16px;padding:18px 12px;margin-bottom:10px;text-align:center;
+    }
+    .coin-disc{
+      width:96px;height:96px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:42px;font-weight:950;background:radial-gradient(circle at 30% 30%,#fef08a,#eab308 62%,#a16207);
+      border:3px solid #fde047;box-shadow:0 0 26px rgba(250,204,21,.42),inset 0 0 12px rgba(255,255,255,.4);
+      transition:transform 1.05s cubic-bezier(.15,.88,.25,1);transform-style:preserve-3d;
+    }
+    .coin-disc.tails{background:radial-gradient(circle at 30% 30%,#bae6fd,#0ea5e9 62%,#1d4ed8);border-color:#7dd3fc;box-shadow:0 0 26px rgba(56,189,248,.42)}
+    .fair-pill{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 8px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid var(--border);font-size:9.5px;color:var(--muted)}
+    .dwheel-wrap{position:relative;width:236px;height:236px;margin:10px auto 12px}
+    .dwheel-rotor{
+      width:100%;height:100%;border-radius:50%;border:4px solid rgba(250,204,21,.75);
+      box-shadow:0 0 28px rgba(250,204,21,.28);position:relative;transition:transform 3.4s cubic-bezier(0.08,0.88,0.14,1);
+    }
+    .dwheel-lbl{
+      position:absolute;left:50%;top:50%;transform-origin:0 0;font-size:11px;font-weight:950;color:#fff;
+      text-shadow:0 1px 4px rgba(0,0,0,.9);pointer-events:none;white-space:nowrap;
+    }
+    .dwheel-hub{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;
+      background:linear-gradient(135deg,#0f172a,#1e293b);border:3px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:3;
+    }
 
     /* Mines 5x5 v10.1 */
     .mines-board-card{
@@ -483,11 +535,19 @@
       </div>
     </div>
     <div class="hdr-right">
-      <button class="pill daily" id="dailyHdrBtn" onclick="claimDaily()">🎁 +25</button>
+      <button class="pill daily" id="dailyHdrBtn" onclick="openDailyWheelModal()">🎡 Спин</button>
       <button class="pill bal" onclick="goTab('shop')">💎 <span id="balCry">0</span> <span class="pill-plus">+</span></button>
       <button class="ico-btn" id="sndBtn" onclick="toggleSound()">🔊</button>
       <button class="ico-btn" id="langBtn" onclick="toggleLang()">RU</button>
     </div>
+  </div>
+
+  <div class="jackpot-bar" id="jackpotBanner" onclick="openJackpotModal()">
+    <div>
+      <div style="font-size:10.5px;font-weight:900;color:#fef08a;letter-spacing:.02em">👑 МЕГА-ДЖЕКПОТ КАЗИНО <span class="jp-live">LIVE</span></div>
+      <div style="font-size:10px;color:#cbd5e1;margin-top:1px" id="jpLastLbl">Срывается в любой ставке от 100 💎 · тап = правила</div>
+    </div>
+    <div class="jp-amt" id="jpPoolVal">💎 12 500</div>
   </div>
 
   <!-- TAB 1: CASES -->
@@ -545,6 +605,8 @@
     <div class="game-tabs">
       <button class="gtab active" id="gtab-mines" onclick="setGameMode('mines')">💣 Мины</button>
       <button class="gtab" id="gtab-crash" onclick="setGameMode('crash')">🚀 Иксы</button>
+      <button class="gtab" id="gtab-dice" onclick="setGameMode('dice')">🎲 Кости</button>
+      <button class="gtab" id="gtab-flip" onclick="setGameMode('flip')">🪙 Монетка</button>
       <button class="gtab" id="gtab-wheel" onclick="setGameMode('wheel')">🎡 Апгрейд</button>
       <button class="gtab" id="gtab-craft" onclick="setGameMode('craft')">⚡ Крафт</button>
     </div>
@@ -604,12 +666,77 @@
       </div>
     </div>
 
+    <!-- DICE (0.00 - 99.99) -->
+    <div id="gview-dice" style="display:none">
+      <div class="dice-stage">
+        <div class="dice-num" id="diceNum">50.00</div>
+        <div style="font-size:11.5px;color:#cbd5e1;font-weight:700;margin-top:3px" id="diceSub">Выбери шанс и бросай кубик 🎲</div>
+        <div class="fair-pill" id="diceFair">🔒 Provably Fair SHA-256</div>
+      </div>
+      <div class="mini-box">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+          <button class="fpill active" id="ddir-under" onclick="setDiceDir('under')">🔽 Меньше</button>
+          <button class="fpill" id="ddir-over" onclick="setDiceDir('over')">🔼 Больше</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:4px">
+          <span id="diceRuleLbl" style="font-weight:900;color:#cbd5e1">Меньше 50.00 (50%)</span>
+          <span id="diceMultLbl" style="font-weight:950;color:var(--gold)">x1.76</span>
+          <span id="diceWinLbl" style="font-weight:900;color:var(--green)">Выигрыш: 176 💎</span>
+        </div>
+        <input class="dice-slider" id="diceChanceInp" type="range" min="5" max="90" step="1" value="50" oninput="renderDiceUI()">
+        <div class="chip-row" style="margin-bottom:8px">
+          <button class="chip" onclick="setDiceChance(10)">10%</button>
+          <button class="chip" onclick="setDiceChance(25)">25%</button>
+          <button class="chip" onclick="setDiceChance(50)">50%</button>
+          <button class="chip" onclick="setDiceChance(75)">75%</button>
+          <button class="chip" onclick="setDiceChance(90)">90%</button>
+        </div>
+        <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:4px">Ставка (💎)</div>
+        <input class="inp" id="diceBetInp" type="number" min="50" max="25000" value="100" oninput="renderDiceUI()">
+        <div class="chip-row" style="margin:6px 0 8px">
+          <button class="chip" onclick="adjDiceBet(0.5)">½</button>
+          <button class="chip" onclick="adjDiceBet(2)">2x</button>
+          <button class="chip" onclick="adjDiceBet(100,true)">100</button>
+          <button class="chip" onclick="adjDiceBet(250,true)">250</button>
+          <button class="chip" onclick="adjDiceBet('max',true)">MAX</button>
+        </div>
+        <button class="btn gold" style="width:100%" id="dicePlayBtn" onclick="playDice()">🎲 Бросить кости</button>
+      </div>
+    </div>
+
+    <!-- COIN FLIP (OREL / RESHKA x1.78) -->
+    <div id="gview-flip" style="display:none">
+      <div class="coin-stage">
+        <div class="coin-disc" id="coinDisc">👑</div>
+        <div style="font-size:12px;color:#cbd5e1;font-weight:800" id="flipSub">Орёл или Решка — мгновенный x1.78!</div>
+        <div class="fair-pill" id="flipFair">🔒 Provably Fair SHA-256</div>
+      </div>
+      <div class="mini-box">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+          <button class="fpill active" id="fside-heads" onclick="setFlipSide('heads')">👑 Орёл (x1.78)</button>
+          <button class="fpill" id="fside-tails" onclick="setFlipSide('tails')">💎 Решка (x1.78)</button>
+        </div>
+        <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:4px">Ставка (💎)</div>
+        <input class="inp" id="flipBetInp" type="number" min="50" max="25000" value="100" oninput="renderFlipUI()">
+        <div class="chip-row" style="margin:6px 0 8px">
+          <button class="chip" onclick="adjFlipBet(0.5)">½</button>
+          <button class="chip" onclick="adjFlipBet(2)">2x</button>
+          <button class="chip" onclick="adjFlipBet(100,true)">100</button>
+          <button class="chip" onclick="adjFlipBet(250,true)">250</button>
+          <button class="chip" onclick="adjFlipBet('max',true)">MAX</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--green);font-weight:900;margin-bottom:8px" id="flipPreview">Потенциальный выигрыш: 178 💎</div>
+        <button class="btn gold" style="width:100%" id="flipPlayBtn" onclick="playFlip()">🪙 Подбросить монету</button>
+        <button class="btn danger" style="width:100%;margin-top:7px;display:none" id="flipDoubleBtn" onclick="doubleFlipWin()">🔥 Удвоить выигрыш!</button>
+      </div>
+    </div>
+
     <!-- WHEEL UPGRADE -->
     <div id="gview-wheel" style="display:none">
       <div class="mini-box" style="text-align:center">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
           <strong>🎡 Колесо Апгрейда</strong>
-          <span style="font-size:10.5px;color:var(--muted)">Промах → +5% кешбэк</span>
+          <span style="font-size:10.5px;color:var(--muted)">Промах → +4% кешбэк</span>
         </div>
         <div class="wheel-wrap">
           <div class="wheel-ptr">▼</div>
@@ -617,8 +744,8 @@
           <div class="wheel-center" id="wheelCenter"></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
-          <button class="fpill active" id="usrc-bal" onclick="setUpgSrc('bal')">💎 С баланса (80% RTP)</button>
-          <button class="fpill" id="usrc-inv" onclick="setUpgSrc('inv')">🎒 Из инвентаря (86%)</button>
+          <button class="fpill active" id="usrc-bal" onclick="setUpgSrc('bal')">💎 С баланса (до x20)</button>
+          <button class="fpill" id="usrc-inv" onclick="setUpgSrc('inv')">🎒 Из инвентаря (Шанс выше!)</button>
         </div>
         <div id="upgBalBox" style="margin-bottom:8px;text-align:left">
           <div class="chip-row" style="margin:0">
@@ -683,8 +810,21 @@
     <div class="inv-grid" id="invGrid"></div>
   </section>
 
-  <!-- TAB 4: BONUSES, STREAK, PROMO, ALBUM & LEADERBOARD -->
+  <!-- TAB 4: BONUSES, VIP, STREAK, PROMO, ALBUM & LEADERBOARD -->
   <section class="panel" id="panel-bonuses">
+    <div class="mini-box" id="vipCard" style="margin-bottom:9px;border-color:rgba(192,132,252,.45);background:linear-gradient(145deg,rgba(168,85,247,.16),rgba(15,23,42,.92))">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <strong id="vipTitleLbl">🥉 VIP Клуб · Bronze (3% кэшбэк)</strong>
+        <span style="font-size:11px;color:var(--gold);font-weight:900" id="vipCbVault">Копилка: 0 💎</span>
+      </div>
+      <div class="vip-bar"><div class="vip-fill" id="vipProgFill" style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-bottom:6px">
+        <span id="vipWagerLbl">Оборот: 0 💎</span>
+        <span id="vipNextLbl">До Silver: 5 000 💎</span>
+      </div>
+      <button class="sm-btn nft" id="vipClaimBtn" onclick="claimCashback()">💰 Забрать кэшбэк (от 25 💎)</button>
+    </div>
+
     <div class="mini-box" id="gwCard" style="display:none;margin-bottom:9px;border-color:rgba(250,204,21,.5);background:linear-gradient(145deg,rgba(234,179,8,.16),rgba(17,24,48,.88))">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <strong id="gwTitle">🎉 Розыгрыш</strong>
@@ -707,10 +847,10 @@
 
     <div class="mini-box" style="margin-bottom:9px">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>🎡 Бонус каждые 12 часов</strong>
-        <span style="font-weight:900;color:var(--green)">+25 💎</span>
+        <strong>🎡 Колесо Фортуны (каждые 12ч)</strong>
+        <span style="font-weight:900;color:var(--green)">до +100 💎</span>
       </div>
-      <button class="sm-btn green" id="dailyBtn" onclick="claimDaily()">🎁 Забрать +25 💎</button>
+      <button class="sm-btn green" id="dailyBtn" onclick="openDailyWheelModal()">🎡 Крутить Колесо Фортуны</button>
     </div>
 
     <div class="mini-box" style="margin-bottom:9px">
@@ -812,6 +952,9 @@ let MULTI_SPIN_ACTIVE = false, MULTI_TIMERS = [], MULTI_FINISH_FN = null;
 
 let MINES_BET = 100, MINES_CNT = 5, MINES_LAST = null, MINES_BUSY = false;
 let CRASH_BUSY = false;
+let DICE_DIR = 'under', DICE_BUSY = false;
+let FLIP_SIDE = 'heads', FLIP_BUSY = false, FLIP_ROT = 0, FLIP_LAST_WIN = 0;
+let JP_SHOWN = null, JP_RAF = null, DWHEEL_SPINNING = false;
 let UPG_SRC = 'bal', UPG_INV_ID = 0, UPG_TARGET = '', UPG_MULT_FLT = 'all', UPG_SPINNING = false;
 let CTR_SELECTED = new Set();
 
@@ -1099,9 +1242,10 @@ function goTab(name){
 }
 function setGameMode(m){
   GAME_MODE = m;
-  ['mines','crash','wheel','craft'].forEach(k=>{
-    document.getElementById('gtab-'+k).classList.toggle('active', k===m);
-    document.getElementById('gview-'+k).style.display = k===m ? 'block' : 'none';
+  ['mines','crash','dice','flip','wheel','craft'].forEach(k=>{
+    const tb = document.getElementById('gtab-'+k), vw = document.getElementById('gview-'+k);
+    if (tb) tb.classList.toggle('active', k===m);
+    if (vw) vw.style.display = k===m ? 'block' : 'none';
   });
   renderGamesHub();
 }
@@ -1120,6 +1264,43 @@ function applyBoxTheme(){
   document.body.className = 'theme-' + (b ? b.theme : 'neon');
 }
 
+function setJackpotAnimated(target){
+  const el = document.getElementById('jpPoolVal');
+  if (!el) return;
+  if (JP_SHOWN === null || Math.abs(target - JP_SHOWN) < 2){ JP_SHOWN = target; el.textContent = '💎 ' + fmtNum(target); return; }
+  const from = JP_SHOWN, t0 = performance.now(), dur = 750;
+  if (JP_RAF) cancelAnimationFrame(JP_RAF);
+  (function step(now){
+    const p = Math.min(1, (now - t0) / dur), v = from + (target - from) * (1 - Math.pow(1 - p, 3));
+    el.textContent = '💎 ' + fmtNum(v);
+    if (p < 1) JP_RAF = requestAnimationFrame(step); else { JP_SHOWN = target; el.textContent = '💎 ' + fmtNum(target); }
+  })(t0);
+  JP_SHOWN = target;
+}
+function checkJackpotWin(res){
+  const amt = res?.jackpot_win?.amount || 0;
+  if (amt > 0){
+    setTimeout(()=>showBigWin(amt, '👑 СОРВАН ПРОГРЕССИВНЫЙ МЕГА-ДЖЕКПОТ!', null, 'jackpot'), 450);
+  }
+}
+function openJackpotModal(){
+  const m = document.getElementById('modalBody'); m.classList.remove('multi10');
+  const pool = STATE?.jackpot?.display_pool || CATALOG?.jackpot_seed || 12500;
+  const lw = STATE?.jackpot?.last_win;
+  const lwHtml = lw ? `<div style="background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);border-radius:11px;padding:8px 10px;font-size:11.5px;margin:8px 0">🏆 Последний победитель: <b>${esc(lw.masked_name)}</b> — <b style="color:var(--gold)">+${fmtNum(lw.amount)} 💎</b></div>` : '';
+  m.innerHTML = `<h3 style="margin:0 0 6px">👑 Мега-Джекпот Казино</h3>
+    <div style="font-size:28px;font-weight:950;color:#fde047;margin:6px 0">💎 ${fmtNum(pool)}</div>
+    <p style="font-size:12px;color:#cbd5e1;line-height:1.45;margin:6px 0">
+      Прогрессивный банк растёт от каждой ставки от <b>100 💎</b> в Кейсах, Минах, Иксах, Костях, Монетке и Апгрейде! Чем крупнее ставка — тем выше шанс сорвать джекпот до <b>20 000 💎</b>!
+    </p>
+    ${lwHtml}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px">
+      <button class="btn gold" onclick="closeModal(true);goTab('boxes')">📦 В Кейсы</button>
+      <button class="btn" onclick="closeModal(true);goTab('games')">🎮 В Игры</button>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
 // ── State & Render All ──
 function applyState(res){
   if (res.catalog) CATALOG = res.catalog;
@@ -1129,19 +1310,29 @@ function applyState(res){
 function renderAll(){
   if (!CATALOG) return;
   scheduleFragmentHydration();
-  const u = STATE?.user || {crystals:0, rank:1, power_score:0, can_daily_12h:true, next_daily_in_sec:0, pity_map:{}, ref_count:0};
+  const u = STATE?.user || {crystals:0, rank:1, power_score:0, can_daily_12h:true, next_daily_in_sec:0, pity_map:{}, ref_count:0, vip:{title:'🥉 Bronze'}, cashback_crystals:0};
   setBalanceAnimated(u.crystals);
-  document.getElementById('hdrRank').textContent = `Рейтинг #${u.rank||1} · ⭐ ${fmtNum(u.power_score||0)}`;
+  document.getElementById('hdrRank').textContent = `${u.vip?.title || '🥉 Bronze'} · #${u.rank||1} · ⭐ ${fmtNum(u.power_score||0)}`;
   document.getElementById('sndBtn').textContent = SOUND_ON ? '🔊' : '🔇';
   const dh = document.getElementById('dailyHdrBtn');
-  if (u.can_daily_12h){ dh.textContent = '🎁 +25'; dh.style.opacity = '1'; }
+  if (u.can_daily_12h){ dh.textContent = '🎡 Спин'; dh.style.opacity = '1'; }
   else { dh.textContent = `⏳ ${Math.ceil((u.next_daily_in_sec||0)/3600)}ч`; dh.style.opacity = '0.72'; }
+
+  const jpPool = STATE?.jackpot?.display_pool || CATALOG?.jackpot_seed || 12500;
+  setJackpotAnimated(jpPool);
+  const jpLast = STATE?.jackpot?.last_win;
+  const jpLbl = document.getElementById('jpLastLbl');
+  if (jpLbl){
+    jpLbl.textContent = jpLast
+      ? `Последний сорвал ${jpLast.masked_name}: +${fmtNum(jpLast.amount)} 💎 · тап = инфо`
+      : 'Срывается в любой ставке от 100 💎 · тап = правила';
+  }
 
   const invAvail = (STATE?.inventory||[]).filter(x=>x.status==='in_collection').length;
   const invB = document.getElementById('invBadge');
   invB.style.display = invAvail ? 'block' : 'none'; invB.textContent = invAvail;
   const bonB = document.getElementById('bonusBadge');
-  bonB.style.display = (u.can_daily_12h || (u.streak_cooldown_sec||0)===0) ? 'block' : 'none';
+  bonB.style.display = (u.can_daily_12h || (u.streak_cooldown_sec||0)===0 || (u.cashback_crystals||0)>=25) ? 'block' : 'none';
 
   renderTicker();
   renderCases();
@@ -1308,11 +1499,13 @@ async function spinBox(count){
       applyState(res);
       await animateSingleReel(res.results[0]);
       showSingleWinModal(res.results[0]);
+      checkJackpotWin(res);
     } else {
       applyState(res);
       await runMultiSpinModal(res.results, count);
       const bestR = res.results.slice().sort((a,b)=>(b.value_crystals||0)-(a.value_crystals||0))[0];
       if (bestR){ noteStreak(bestR.value_crystals >= 1600); showBigWin(bestR.value_crystals, `Лучший приз серии: ${bestR.name_ru}`, bestR.image_url); }
+      checkJackpotWin(res);
     }
   }catch(err){
     if (err.code === 'insufficient_crystals'){ showToast(err.message + ' — пополни в Магазине!', true); goTab('shop'); }
@@ -1574,7 +1767,7 @@ function openOddsModal(){
 
 function closeModal(force=false){
   if (MULTI_SPIN_ACTIVE && !force){ skipMultiSpin(); return; }
-  clearMultiTimers(); MULTI_SPIN_ACTIVE = false; MULTI_FINISH_FN = null;
+  clearMultiTimers(); MULTI_SPIN_ACTIVE = false; MULTI_FINISH_FN = null; DWHEEL_SPINNING = false;
   if (MODAL_LOTTIE){ try{MODAL_LOTTIE.destroy();}catch(e){} MODAL_LOTTIE = null; }
   document.getElementById('modalBody').classList.remove('multi10');
   document.getElementById('overlay').classList.remove('open');
@@ -1586,6 +1779,8 @@ function closeModal(force=false){
 function renderGamesHub(){
   if (GAME_MODE === 'mines') renderMinesGame();
   else if (GAME_MODE === 'crash'){ renderCrashHistory(); drawCrashStage(); }
+  else if (GAME_MODE === 'dice') renderDiceUI();
+  else if (GAME_MODE === 'flip') renderFlipUI();
   else if (GAME_MODE === 'wheel') renderUpgradeWheel();
   else if (GAME_MODE === 'craft') renderContractUI();
 }
@@ -1662,6 +1857,7 @@ function applyMinePickOutcome(r){
   else if (r.mines_game.status==='cashed_out'){ confettiBurst(42); beep(900,0.22); haptic('ok'); showToast(`🏆 Поле чисто! +${fmtNum(r.mines_game.payout)} 💎!`); noteStreak(true); showBigWin(r.mines_game.payout, 'Поле чисто!', null, winLevelByCrystals(r.mines_game.payout - r.mines_game.bet)); }
   else { beep(640 + r.mines_game.steps*55, 0.06); haptic('tick'); }
   renderAll();
+  checkJackpotWin(r);
 }
 async function startAndPickMine(cell){
   if (MINES_BUSY) return; MINES_BUSY=true; MINES_LAST=null;
@@ -1688,6 +1884,7 @@ async function cashoutMines(){
     noteStreak(true);
     showBigWin(r.mines_game.payout, `Мины · x${r.mines_game.current_mult.toFixed(2)} · ставка ${fmtNum(r.mines_game.bet)} 💎`, null, winLevelByCrystals(r.mines_game.payout - r.mines_game.bet));
     renderAll();
+    checkJackpotWin(r);
   }catch(e){ showToast(e.message, true); } finally{ MINES_BUSY=false; }
 }
 
@@ -1822,7 +2019,148 @@ async function playCrash(){
       beep(140,0.25,'sawtooth',0.12); haptic('err');
     }
     renderAll();
+    checkJackpotWin(res);
   }catch(e){ showToast(e.message, true); } finally{ CRASH_BUSY=false; btn.disabled=false; }
+}
+
+// 2E: DICE (0.00 - 99.99)
+function setDiceDir(d){
+  DICE_DIR = d;
+  document.getElementById('ddir-under').classList.toggle('active', d==='under');
+  document.getElementById('ddir-over').classList.toggle('active', d==='over');
+  renderDiceUI();
+}
+function setDiceChance(c){
+  const el = document.getElementById('diceChanceInp');
+  if (el){ el.value = c; renderDiceUI(); }
+}
+function adjDiceBet(val, exact=false){
+  const inp = document.getElementById('diceBetInp'); if (!inp) return;
+  const maxB = Math.min(25000, Math.max(50, STATE?.user?.crystals || 500));
+  let b = Number(inp.value) || 100;
+  if (val === 'max') b = maxB;
+  else if (exact) b = Number(val);
+  else b = Math.round(b * Number(val));
+  inp.value = Math.max(50, Math.min(25000, b));
+  renderDiceUI();
+}
+function renderDiceUI(){
+  const chEl = document.getElementById('diceChanceInp'), bEl = document.getElementById('diceBetInp');
+  if (!chEl || !bEl) return;
+  const chance = Math.max(5, Math.min(90, Number(chEl.value) || 50));
+  const bet = Math.max(50, Math.min(25000, Number(bEl.value) || 100));
+  const rtp = CATALOG?.dice_config?.rtp || 88;
+  const mult = Math.floor((rtp / chance) * 100) / 100;
+  const win = Math.min(50000, Math.floor(bet * mult));
+  const thresh = DICE_DIR === 'under' ? chance.toFixed(2) : (100 - chance).toFixed(2);
+  document.getElementById('diceRuleLbl').textContent = `${DICE_DIR==='under'?'Меньше':'От'} ${thresh} (${chance}%)`;
+  document.getElementById('diceMultLbl').textContent = `x${mult.toFixed(2)}`;
+  document.getElementById('diceWinLbl').textContent = `Выигрыш: ${fmtNum(win)} 💎`;
+}
+async function playDice(){
+  if (DICE_BUSY) return;
+  DICE_BUSY = true;
+  const btn = document.getElementById('dicePlayBtn'); btn.disabled = true;
+  const bet = Math.max(50, Math.min(25000, Number(document.getElementById('diceBetInp').value) || 100));
+  const chance = Math.max(5, Math.min(90, Number(document.getElementById('diceChanceInp').value) || 50));
+  try{
+    const res = await api('/api/dice/play', 'POST', {bet, chance, direction: DICE_DIR});
+    const d = res.dice, numEl = document.getElementById('diceNum');
+    const dur = FAST_MODE ? 360 : 620, t0 = performance.now();
+    await new Promise(ok=>{
+      function step(now){
+        const p = (now - t0) / dur;
+        if (p < 1){ numEl.style.color = '#38bdf8'; numEl.textContent = (Math.random()*99.99).toFixed(2); requestAnimationFrame(step); }
+        else ok();
+      }
+      requestAnimationFrame(step);
+    });
+    numEl.textContent = Number(d.roll).toFixed(2);
+    numEl.style.color = d.won ? '#34d399' : '#fb7185';
+    document.getElementById('diceFair').textContent = `🔒 Hash: ${d.round_hash || ''} · Nonce: ${d.nonce || ''}`;
+    STATE = res;
+    if (d.won){
+      document.getElementById('diceSub').textContent = `✅ Победа x${d.mult.toFixed(2)}! Выигрыш +${fmtNum(d.payout)} 💎`;
+      confettiBurst(36); haptic('ok'); noteStreak(true);
+      showBigWin(d.payout, `Кости · x${d.mult.toFixed(2)} (${d.chance}%)`, null, winLevelByCrystals(d.payout - bet));
+    } else {
+      noteStreak(false);
+      document.getElementById('diceSub').textContent = `💨 Выпало ${Number(d.roll).toFixed(2)} (нужно ${d.direction==='under'?'<':'>='} ${Number(d.threshold).toFixed(2)})`;
+      beep(150, 0.2, 'sawtooth', 0.1); haptic('err');
+    }
+    renderAll();
+    checkJackpotWin(res);
+  }catch(e){ showToast(e.message, true); } finally{ DICE_BUSY=false; btn.disabled=false; }
+}
+
+// 2F: COIN FLIP (HEADS / TAILS x1.78)
+function setFlipSide(s){
+  FLIP_SIDE = s;
+  document.getElementById('fside-heads').classList.toggle('active', s==='heads');
+  document.getElementById('fside-tails').classList.toggle('active', s==='tails');
+  renderFlipUI();
+}
+function adjFlipBet(val, exact=false){
+  const inp = document.getElementById('flipBetInp'); if (!inp) return;
+  const maxB = Math.min(25000, Math.max(50, STATE?.user?.crystals || 500));
+  let b = Number(inp.value) || 100;
+  if (val === 'max') b = maxB;
+  else if (exact) b = Number(val);
+  else b = Math.round(b * Number(val));
+  inp.value = Math.max(50, Math.min(25000, b));
+  FLIP_LAST_WIN = 0;
+  const db = document.getElementById('flipDoubleBtn'); if (db) db.style.display = 'none';
+  renderFlipUI();
+}
+function renderFlipUI(){
+  const inp = document.getElementById('flipBetInp'); if (!inp) return;
+  const bet = Math.max(50, Math.min(25000, Number(inp.value) || 100));
+  const mult = CATALOG?.flip_config?.mult || 1.78;
+  const win = Math.min(50000, Math.floor(bet * mult));
+  document.getElementById('flipPreview').textContent = `Потенциальный выигрыш: ${fmtNum(win)} 💎`;
+}
+async function playFlip(){
+  if (FLIP_BUSY) return;
+  FLIP_BUSY = true; FLIP_LAST_WIN = 0;
+  const btn = document.getElementById('flipPlayBtn'), dblBtn = document.getElementById('flipDoubleBtn');
+  btn.disabled = true; if (dblBtn) dblBtn.style.display = 'none';
+  const bet = Math.max(50, Math.min(25000, Number(document.getElementById('flipBetInp').value) || 100));
+  try{
+    const res = await api('/api/flip/play', 'POST', {bet, side: FLIP_SIDE});
+    const f = res.flip, coin = document.getElementById('coinDisc');
+    FLIP_ROT += (FAST_MODE ? 720 : 1440);
+    coin.style.transition = `transform ${FAST_MODE ? 0.45 : 1.0}s cubic-bezier(.15,.88,.25,1)`;
+    coin.style.transform = `rotateY(${FLIP_ROT}deg)`;
+    beep(580, 0.08);
+    await new Promise(ok=>setTimeout(ok, FAST_MODE ? 230 : 500));
+    coin.classList.toggle('tails', f.landed === 'tails');
+    coin.textContent = f.landed === 'heads' ? '👑' : '💎';
+    await new Promise(ok=>setTimeout(ok, FAST_MODE ? 240 : 530));
+    document.getElementById('flipFair').textContent = `🔒 Hash: ${f.round_hash || ''} · Nonce: ${f.nonce || ''}`;
+    STATE = res;
+    if (f.won){
+      document.getElementById('flipSub').textContent = `🎉 Выпал ${f.landed==='heads'?'Орёл 👑':'Решка 💎'}! +${fmtNum(f.payout)} 💎`;
+      confettiBurst(40); haptic('ok'); noteStreak(true);
+      showBigWin(f.payout, `Монетка x${f.mult} · ${f.landed==='heads'?'Орёл':'Решка'}`, null, winLevelByCrystals(f.payout - bet));
+      if (f.payout >= 50 && f.payout <= 25000 && dblBtn){
+        FLIP_LAST_WIN = f.payout;
+        dblBtn.textContent = `🔥 Удвоить выигрыш! (${fmtNum(FLIP_LAST_WIN)} 💎)`;
+        dblBtn.style.display = 'block';
+      }
+    } else {
+      noteStreak(false);
+      document.getElementById('flipSub').textContent = `💨 Выпала ${f.landed==='heads'?'👑 Орёл':'💎 Решка'} — попробуй ещё!`;
+      beep(150, 0.22, 'sawtooth', 0.1); haptic('err');
+    }
+    renderAll();
+    checkJackpotWin(res);
+  }catch(e){ showToast(e.message, true); } finally{ FLIP_BUSY=false; btn.disabled=false; }
+}
+function doubleFlipWin(){
+  if (FLIP_LAST_WIN < 50 || FLIP_LAST_WIN > 25000) return;
+  document.getElementById('flipBetInp').value = FLIP_LAST_WIN;
+  renderFlipUI();
+  playFlip();
 }
 
 // 2C: CONIC WHEEL UPGRADE + HORIZONTAL IMAGE STRIPS
@@ -1952,6 +2290,7 @@ async function spinUpgradeWheel(){
     UPG_SPINNING = false; STATE = res; renderAll();
     if (u.won){ confettiBurst(42); beep(900,0.22); haptic('ok'); showToast(`🎉 АПГРЕЙД СРАБОТАЛ! Получен ${u.prize.name_ru}!`); noteStreak(true); showBigWin(u.prize.value_crystals || 0, `Апгрейд: ${u.prize.name_ru}`, u.prize.image_url); }
     else { beep(180,0.2,'sawtooth',0.1); haptic('err'); showToast(`💥 Мимо · Кешбэк +${u.cashback_crystals} 💎`, true); }
+    checkJackpotWin(res);
   }catch(e){ UPG_SPINNING=false; showToast(e.message, true); renderUpgradeWheel(); }
 }
 
@@ -2086,10 +2425,17 @@ function startClaim(invId){
   }
   if (item.item_kind === 'bot_gift'){ submitClaim(invId, 'tg_gift', ''); return; }
   const relU = STATE.relayer?.username;
+  const bundleHtml = (item.item_kind === 'nft_gift' && item.stars_ref <= 400)
+    ? `<div style="background:rgba(250,204,21,.10);border:1px solid rgba(250,204,21,.38);border-radius:12px;padding:9px;margin:8px 0">
+         <button class="btn gold" style="width:100%" onclick="submitClaim(${invId},'bot_bundle','')">⚡ Мгновенно подарками бота (0💎 · за 2 сек!)</button>
+         <div style="font-size:10.5px;color:#cbd5e1;margin-top:5px;line-height:1.35">Бот сразу пришлёт официальные подарки Telegram на ${item.stars_ref}⭐ (+ остаток алмазами) — без очереди и без комиссии!</div>
+       </div>`
+    : '';
   m.innerHTML = `<h3 style="margin:0 0 6px">📲 Получить ${esc(it.name_ru)}</h3>
+    ${bundleHtml}
     <p style="font-size:12px;color:var(--muted);line-height:1.45">
-      ${relU ? `Отправка на твой Telegram через склад-аккаунт @${relU}.` : 'Отправка подарка в профиль Telegram.'}
-      ${item.withdraw_fee_crystals>0 ? `<br>Комиссия сети: <b>${item.withdraw_fee_crystals} 💎</b>` : ''}
+      ${relU ? `Или отправка NFT на Telegram через склад-аккаунт @${relU}.` : 'Или отправка приза в профиль Telegram.'}
+      ${item.withdraw_fee_crystals>0 ? `<br>Комиссия сети для NFT: <b>${item.withdraw_fee_crystals} 💎</b>` : ''}
     </p>
     <input class="inp" id="claimTgInp" value="${STATE.user.username ? '@'+STATE.user.username : ''}" placeholder="@username получателя">
     <button class="btn green" style="width:100%;margin-top:9px" onclick="submitClaim(${invId},'tg_gift',document.getElementById('claimTgInp').value)">🚀 Отправить заявку</button>
@@ -2109,12 +2455,26 @@ async function cancelClaim(invId){
   catch(e){ showToast(e.message, true); }
 }
 
-// ── TAB 4: BONUSES & ALBUM ──
+// ── TAB 4: BONUSES, VIP & ALBUM ──
 function renderBonuses(){
   if (!CATALOG) return;
-  const u = STATE?.user || {next_daily_in_sec:0, streak_day:0, streak_cooldown_sec:0, unlocked_items:[], ref_count:0};
+  const u = STATE?.user || {next_daily_in_sec:0, streak_day:0, streak_cooldown_sec:0, unlocked_items:[], ref_count:0, vip:{title:'🥉 Bronze', cashback_pct:3, progress_pct:0, next_title:'🥈 Silver', next_req:5000}, cashback_crystals:0, total_wagered:0};
+  const v = u.vip || {title:'🥉 Bronze', cashback_pct:3, progress_pct:0, next_title:'🥈 Silver', next_req:5000};
+  const cbAmt = Number(u.cashback_crystals || 0);
+  const vt = document.getElementById('vipTitleLbl');
+  if (vt){
+    vt.textContent = `${v.title || '🥉 Bronze'} · VIP (${v.cashback_pct || 3}% кэшбэк)`;
+    document.getElementById('vipCbVault').textContent = `Копилка: ${fmtNum(cbAmt)} 💎`;
+    document.getElementById('vipProgFill').style.width = `${Math.min(100, v.progress_pct || 0)}%`;
+    document.getElementById('vipWagerLbl').textContent = `Оборот: ${fmtNum(u.total_wagered || 0)} 💎`;
+    document.getElementById('vipNextLbl').textContent = v.next_title ? `До ${v.next_title}: ${fmtNum(v.next_req)} 💎` : 'Максимальный VIP-ранг!';
+    const vb = document.getElementById('vipClaimBtn');
+    vb.disabled = cbAmt < 25;
+    vb.textContent = cbAmt >= 25 ? `💰 Забрать кэшбэк (+${fmtNum(cbAmt)} 💎)` : `💰 Кэшбэк (${cbAmt}/25 💎)`;
+  }
+
   const db = document.getElementById('dailyBtn');
-  if (u.can_daily_12h){ db.disabled=false; db.textContent='🎁 Забрать +25 💎'; }
+  if (u.can_daily_12h){ db.disabled=false; db.textContent='🎡 Крутить Колесо Фортуны (до +100 💎)'; }
   else { db.disabled=true; db.textContent=`⏳ ${Math.floor(u.next_daily_in_sec/3600)}ч ${Math.floor((u.next_daily_in_sec%3600)/60)}м`; }
 
   const rew = CATALOG.streak_rewards || [10,15,20,25,30,40,60];
@@ -2147,10 +2507,70 @@ function renderBonuses(){
     <div class="loot-st">${unl.has(it.key)?'✅':'🔒'} ${it.stars_ref}⭐</div>
   </div>`).join('');
 }
-async function claimDaily(){
-  try{ const r = await api('/api/daily','POST',{}); STATE=r; beep(780,0.14); confettiBurst(25); renderAll(); showToast('🎡 Бонус +25 💎 зачислен!'); }
+async function claimCashback(){
+  try{ const r = await api('/api/cashback/claim','POST',{}); STATE=r; beep(840,0.16); confettiBurst(30); renderAll(); showToast(`💰 Зачислен VIP кэшбэк +${fmtNum(r.cashback.crystals)} 💎!`); }
   catch(e){ showToast(e.message, true); }
 }
+function openDailyWheelModal(){
+  DWHEEL_SPINNING = false;
+  const m = document.getElementById('modalBody'); m.classList.remove('multi10');
+  const u = STATE?.user || {can_daily_12h:true, next_daily_in_sec:0};
+  const sectors = CATALOG?.daily_wheel_sectors || [15,20,25,35,50,75,100];
+  const cols = ['#2563eb','#059669','#7c3aed','#ea580c','#db2777','#0284c7','#eab308'];
+  const deg = 360 / sectors.length;
+  const stops = sectors.map((_, i)=>`${cols[i % cols.length]} ${(i*deg).toFixed(2)}deg ${((i+1)*deg).toFixed(2)}deg`).join(', ');
+  const labels = sectors.map((val, i)=>{
+    const mid = (i + 0.5) * deg;
+    return `<div class="dwheel-lbl" style="transform-origin:center center;transform:translate(-50%,-50%) rotate(${mid.toFixed(1)}deg) translateY(-76px)">+${val}💎</div>`;
+  }).join('');
+  m.innerHTML = `<h3 style="margin:0 0 4px">🎡 Колесо Фортуны</h3>
+    <div style="font-size:11.5px;color:var(--muted)">Бесплатный бонус каждые 12ч · до +100 💎!</div>
+    <div class="dwheel-wrap">
+      <div class="wheel-ptr">▼</div>
+      <div class="dwheel-rotor" id="dwRotor" style="background:conic-gradient(${stops})">${labels}</div>
+      <div class="dwheel-hub">💎</div>
+    </div>
+    <div id="dwResult" style="min-height:20px;font-size:13px;font-weight:950;color:var(--gold);margin-bottom:8px"></div>
+    <button class="btn gold" style="width:100%" id="dwSpinBtn" ${u.can_daily_12h ? 'onclick="spinDailyWheel()"' : 'disabled'}>
+      ${u.can_daily_12h ? '🎡 Крутить бесплатно!' : `⏳ Перезарядка: ${Math.floor((u.next_daily_in_sec||0)/3600)}ч ${Math.floor(((u.next_daily_in_sec||0)%3600)/60)}м`}
+    </button>
+    <button class="btn sec" style="width:100%;margin-top:7px" onclick="closeModal(true)">Закрыть</button>`;
+  document.getElementById('overlay').classList.add('open');
+}
+async function spinDailyWheel(){
+  if (DWHEEL_SPINNING) return;
+  const btn = document.getElementById('dwSpinBtn');
+  DWHEEL_SPINNING = true; if (btn) btn.disabled = true;
+  try{
+    const r = await api('/api/daily','POST',{});
+    const dw = r.daily_wheel || {crystals:25, sector_index:2};
+    const sectors = CATALOG?.daily_wheel_sectors || [15,20,25,35,50,75,100];
+    const deg = 360 / sectors.length;
+    const mid = (dw.sector_index + 0.5) * deg + (Math.random() - 0.5) * deg * 0.42;
+    const rot = 1800 + ((360 - mid) % 360);
+    const rotor = document.getElementById('dwRotor');
+    if (rotor){
+      rotor.style.transition = 'none'; rotor.style.transform = 'rotate(0deg)';
+      requestAnimationFrame(()=>{ requestAnimationFrame(()=>{
+        rotor.style.transition = `transform ${FAST_MODE?1.4:3.4}s cubic-bezier(0.08,0.88,0.14,1)`;
+        rotor.style.transform = `rotate(${rot.toFixed(1)}deg)`;
+      });});
+    }
+    beep(540, 0.14);
+    await new Promise(ok=>setTimeout(ok, FAST_MODE ? 1450 : 3500));
+    STATE = r; DWHEEL_SPINNING = false; renderAll();
+    confettiBurst(dw.crystals >= 50 ? 60 : 30); winSfx(dw.crystals >= 50 ? 'big' : 'small'); haptic('ok');
+    const resEl = document.getElementById('dwResult');
+    if (resEl) resEl.textContent = `🎉 Выпало +${dw.crystals} 💎!`;
+    if (btn){ btn.disabled = true; btn.textContent = '✅ Получено!'; }
+    showToast(`🎡 Колесо Фортуны: +${dw.crystals} 💎!`);
+  }catch(e){
+    DWHEEL_SPINNING = false;
+    if (btn) btn.disabled = false;
+    showToast(e.message, true);
+  }
+}
+function claimDaily(){ openDailyWheelModal(); }
 async function claimStreak(){
   try{ const r = await api('/api/streak','POST',{}); STATE=r; beep(800,0.14); confettiBurst(25); renderAll(); showToast(`🔥 День ${r.streak.day}: +${r.streak.crystals} 💎!`); }
   catch(e){ showToast(e.message, true); }
