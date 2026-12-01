@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>GiftBox v11.1 • Казино, Кейсы, Мины, Кости и NFT</title>
+  <title>GiftBox v11.2 • Казино, Кейсы, Мины, Кости и NFT</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="./lottie.min.js"></script>
   <style>
@@ -1094,7 +1094,7 @@ async function api(path, method='GET', body=null){
     err.code = data.code || '';
     if (err.code === 'channel_sub_required'){
       STATE = STATE || {};
-      STATE.channel_gate = {required:true, subscribed:false, url:data.channel_url || 'https://t.me/GiftBoxLive_tg', title:data.channel_title || 'GiftBox Live'};
+      STATE.channel_gate = {required:true, subscribed:false, url:data.channel_url || 'https://t.me/GiftBoxLive_tg', title:data.channel_title || 'GiftBox Live', channels:Array.isArray(data.channels)?data.channels:[]};
       ensureChannelGateModal();
     }
     throw err;
@@ -1312,14 +1312,24 @@ function ensureChannelGateModal(){
   if (!gate || !gate.required || gate.subscribed){ CHANNEL_GATE_LOCKED = false; return false; }
   CHANNEL_GATE_LOCKED = true;
   const m = document.getElementById('modalBody'); m.classList.remove('multi10');
-  const chUrl = gate.url || 'https://t.me/GiftBoxLive_tg';
-  const chTitle = gate.title || 'GiftBox Live';
+  const chs = Array.isArray(gate.channels) && gate.channels.length
+    ? gate.channels
+    : [{ title: gate.title || 'GiftBox Live', url: gate.url || 'https://t.me/GiftBoxLive_tg', subscribed: false }];
+  const btnsHtml = chs.map(ch => {
+    const chUrl = ch.url || 'https://t.me/GiftBoxLive_tg';
+    const chTitle = ch.title || 'Канал';
+    if (ch.subscribed){
+      return `<div style="margin-bottom:8px;padding:10px 12px;border-radius:12px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.35);color:#86efac;font-size:13px;font-weight:700">✅ ${esc(chTitle)} — подписка подтверждена</div>`;
+    }
+    return `<button class="btn gold" style="width:100%;margin-bottom:8px" onclick="openGiftBoxChannel('${esc(chUrl)}')">📢 Подписаться на ${esc(chTitle)}</button>`;
+  }).join('');
+  const namesList = chs.map(ch => `<b>${esc(ch.title || 'Канал')}</b>`).join(' и ');
   m.innerHTML = `<div style="font-size:38px;margin-bottom:6px">🎁</div>
-    <h3 style="margin:0 0 6px">Подпишись на канал GiftBox</h3>
+    <h3 style="margin:0 0 6px">Подписка для доступа</h3>
     <p style="font-size:12px;color:#cbd5e1;line-height:1.45;margin:6px 0 12px">
-      Чтобы открывать кейсы, играть в Мины, Иксы, Кости и забирать бонусы, подпишись на канал <b>${esc(chTitle)}</b> — там живые дропы, промокоды и раздачи Stars!
+      Чтобы открывать кейсы, играть в Мины, Иксы, Кости и забирать бонусы, подпишись на ${namesList} — там живые дропы, промокоды и все наши боты!
     </p>
-    <button class="btn gold" style="width:100%;margin-bottom:8px" onclick="openGiftBoxChannel('${esc(chUrl)}')">📢 Подписаться на GiftBox Live</button>
+    ${btnsHtml}
     <button class="btn green" style="width:100%" id="chkGateBtn" onclick="verifyChannelGate()">✅ Я подписался — проверить</button>`;
   document.getElementById('overlay').classList.add('open');
   return true;
@@ -1333,16 +1343,17 @@ async function verifyChannelGate(){
   if (btn) btn.disabled = true;
   try{
     const res = await api('/api/check_sub', 'POST', {});
+    STATE = STATE || {};
+    STATE.channel_gate = res.channel_gate;
     if (res.subscribed){
       CHANNEL_GATE_LOCKED = false;
-      STATE = STATE || {};
-      STATE.channel_gate = res.channel_gate;
       closeModal(true);
       confettiBurst(40); winSfx('small'); haptic('ok');
       showToast('✅ Подписка подтверждена! Добро пожаловать в GiftBox!');
       try{ applyState(await api('/api/me')); }catch(e){}
     } else {
-      showToast('❌ Подписка пока не найдена — подпишись и нажми ещё раз!', true);
+      ensureChannelGateModal();
+      showToast('❌ Подпишись на все обязательные каналы и нажми ещё раз!', true);
     }
   }catch(e){ showToast(e.message, true); } finally{ if (btn) btn.disabled = false; }
 }
