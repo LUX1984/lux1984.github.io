@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Bill Split AI — @Drat7robot</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+:root{--bg:#0b1020;--card:#131b2e;--card2:#0f1627;--border:rgba(148,163,184,.16);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--gold:#facc15;--green:#34d399;--btn:#2563eb;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:12px 14px 28px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.brand{font-weight:800;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.pill-badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:var(--accent);font-weight:700}
+.lang-btn{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px;}
+.hero-title{font-size:17px;font-weight:800;margin:0 0 4px}
+.hero-sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+.cta-main{display:block;width:100%;text-align:center;text-decoration:none;background:var(--btn);color:#fff;font-weight:700;font-size:14px;padding:11px 14px;border-radius:12px;border:0;cursor:pointer;}
+.section-h{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 2px 8px;font-weight:700}
+.packs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+.pack{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 11px;cursor:pointer;text-align:left;color:var(--text);display:flex;flex-direction:column;justify-content:space-between;min-height:112px;}
+.pack.featured{border-color:rgba(250,204,21,.55);background:linear-gradient(180deg,rgba(250,204,21,.08),var(--card))}
+.pack-tag{position:absolute;top:-8px;right:10px;background:var(--gold);color:#090d16;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;}
+.pack-tag.blue{background:var(--accent)}
+.pack-name{font-size:13px;font-weight:700;margin-bottom:3px;padding-right:6px}
+.pack-desc{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.pack-price{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:14px;color:var(--gold);}
+.widget{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px;}
+.style-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;}
+.chip.active{background:var(--accent);color:#090d16;border-color:var(--accent)}
+.sub-stage{background:radial-gradient(circle at 30% 20%,#1e293b,#020617);border-radius:12px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px;border:1px solid var(--border);position:relative;overflow:hidden;}
+.sub-stage.split{justify-content:space-between;min-height:184px;padding:0}
+.split-top{width:100%;height:96px;display:flex;align-items:flex-end;justify-content:center;padding:10px;background:radial-gradient(circle at 30% 20%,#1e293b,#020617)}
+.split-bot{width:100%;height:88px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border-top:2px dashed rgba(250,204,21,.45);background:linear-gradient(135deg,#064e3b,#1e3a8a);color:#ecfdf5}
+.sub-line{font-size:19px;font-weight:900;text-align:center;letter-spacing:.01em;transition:.15s}
+.sub-line .hi{color:#facc15;text-shadow:0 2px 10px rgba(250,204,21,.45)}
+.sub-stage.neon .sub-line{color:#e0f2fe;text-shadow:0 0 12px #38bdf8}
+.sub-stage.neon .hi{color:#34d399;text-shadow:0 0 14px #34d399}
+.sub-stage.clean .sub-line{font-size:15px;font-weight:600;background:rgba(2,6,23,.72);padding:4px 10px;border-radius:8px;text-transform:none}
+.sub-stage.tiktok .sub-line{text-transform:uppercase;text-shadow:0 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.circle-box{width:146px;height:146px;border-radius:50%;border:3px solid var(--accent);margin:10px auto 6px;overflow:hidden;background:#020617;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--muted);text-align:center;padding:8px;}
+.circle-box video{width:100%;height:100%;object-fit:cover}
+input[type=file]{width:100%;font-size:12px;color:var(--muted);margin-top:6px}
+.voice-out{background:#020617;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px;color:#e2e8f0;white-space:pre-line;min-height:96px;}
+.bill-item{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;background:#020617;border:1px solid var(--border);border-radius:9px;margin-bottom:6px;font-size:12.5px;cursor:pointer;}
+.bill-item.checked{border-color:var(--green);background:rgba(52,211,153,.09)}
+.bill-summary{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:13px;font-weight:700;}
+.badge-prem{background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;border-radius:11px;padding:8px 11px;font-size:12.5px;font-weight:700;margin-bottom:10px}
+.step-li{background:#020617;border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:7px;font-size:12.5px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;background:#065f46;color:#ecfdf5;border:1px solid #34d399;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;text-align:center;display:none;z-index:99;box-shadow:0 10px 25px rgba(0,0,0,.45);}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🧾 @Drat7robot <span class="pill-badge">Split</span></div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">🇬🇧 EN</button>
+  </div>
+  
+    <div class="hero-card">
+      <div class="hero-title">@Drat7robot — <span data-i18n="title">Сплит чека по фото прямо в чате</span></div>
+      <p class="hero-sub" data-i18n="desc">Распознаёт позиции на фото чека из кафе или бара. Друзья отмечают свои блюда кнопками бесплатно — платит только инициатор от 5⭐.</p>
+      <a class="cta-main" href="https://t.me/Drat7robot?start=tma_split" data-i18n="cta">🧾 Вернуться в @Drat7robot</a>
+    </div>
+    <div class="section-h" data-i18n="sec_calc">Мини-калькулятор своей доли + чаевых</div>
+    <div class="widget">
+      <div id="billList"></div>
+      <div class="style-row" style="margin-top:8px;margin-bottom:0">
+        <button class="chip active" onclick="setTip(0,this)" data-i18n="tip0">Чаевые 0%</button>
+        <button class="chip" onclick="setTip(10,this)">+10%</button>
+        <button class="chip" onclick="setTip(15,this)">+15%</button>
+      </div>
+      <div class="bill-summary"><span data-i18n="my_share">Ваша доля к переводу:</span><span id="billTotal" style="color:var(--green);font-size:16px">0 ₽</span></div>
+    </div>
+    <div class="section-h" data-i18n="sec_packs">Пакеты Telegram Stars для @Drat7robot</div>
+    <div class="packs" id="packsWrap"></div>
+    
+  <div class="toast" id="toast"></div>
+<script>
+const tgApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tgApp) { try { tgApp.ready(); tgApp.expand(); } catch(e){} }
+let curLang = (() => {
+  const tgLang = tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user && tgApp.initDataUnsafe.user.language_code;
+  return (tgLang || navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+})();
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>{t.style.display='none';},3600); }
+
+const INVOICES = {"pack_5": "https://t.me/$Dd61QCEgUUQXAQAAnZWCRLIeyDg", "pack_10": "https://t.me/$5q8c-iEgUUQYAQAANfomp_gJpW4", "pack_25": "https://t.me/$iZxPkSEgUUQZAQAAmibbB3aL7kM", "pro_30d": "https://t.me/$CfU47CEgUUQaAQAApd3jmYYjvMc"};
+const PACKS = [{"key": "pack_5", "stars": 5, "tag_ru": "СТАРТ", "tag_en": "STARTER", "cls": "blue", "name_ru": "4 разбора чека", "name_en": "4 Receipt Scans", "desc_ru": "Хватит на выходные с друзьями", "desc_en": "Great for a weekend out"}, {"key": "pack_10", "stars": 10, "name_ru": "10 разборов чека", "name_en": "10 Receipt Scans", "desc_ru": "Без нижней метки в карточке", "desc_en": "Clean card without footer"}, {"key": "pack_25", "stars": 15, "tag_ru": "ВЫГОДНО", "tag_en": "BEST VALUE", "cls": "", "featured": true, "name_ru": "25 чеков (Trip)", "name_en": "25 Receipts Trip", "desc_ru": "Отпуск, ужины и общие счета", "desc_en": "Trips, dinners & group tabs"}, {"key": "pro_30d", "stars": 29, "name_ru": "PRO Безлимит 30д", "name_en": "PRO Unlimited 30d", "desc_ru": "Безлимитное распознавание фото", "desc_en": "Unlimited receipt parsing"}];
+const ITEMS = [
+  {id:0, ru:'Пицца Маргарита (пополам)', en:'Margherita Pizza (half)', price:445, checked:true},
+  {id:1, ru:'Том Ям с креветками', en:'Tom Yum Soup', price:690, checked:true},
+  {id:2, ru:'Лимонад маракуйя', en:'Passionfruit Lemonade', price:320, checked:false},
+  {id:3, ru:'Картофель трюфельный (1/3)', en:'Truffle Fries (1/3)', price:180, checked:false}
+];
+const I18N = {
+  ru: { title:'Сплит чека по фото прямо в чате', desc:'Распознаёт позиции на фото чека из кафе или бара. Друзья отмечают свои блюда кнопками бесплатно — платит только инициатор от 5⭐.', cta:'🧾 Вернуться в @Drat7robot', sec_calc:'Мини-калькулятор своей доли + чаевых', tip0:'Чаевые 0%', my_share:'Ваша доля к переводу:', sec_packs:'Пакеты Telegram Stars для @Drat7robot', paid_toast:'Оплата прошла! Сканы чеков начислены в @Drat7robot.' },
+  en: { title:'AI Receipt Splitter in Group Chats', desc:'Parses café & bar bills from a photo. Friends tap their dishes for free — only 5⭐ for packs.', cta:'🧾 Open @Drat7robot', sec_calc:'Quick dish + tip calculator', tip0:'Tip 0%', my_share:'Your share:', sec_packs:'Telegram Stars Packs (@Drat7robot)', paid_toast:'Paid! Credits added to @Drat7robot.' }
+};
+let tipPct = 0;
+function setTip(p, btn){ tipPct=p; btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active'); renderBill(); }
+function toggleBill(i){ ITEMS[i].checked=!ITEMS[i].checked; renderBill(); }
+function renderBill(){
+  let sum = 0;
+  document.getElementById('billList').innerHTML = ITEMS.map(it=>{ if(it.checked) sum+=it.price; return `<div class="bill-item ${it.checked?'checked':''}" onclick="toggleBill(${it.id})"><span>${it.checked?'✅':'⬜'} ${curLang==='ru'?it.ru:it.en}</span><strong>${it.price} ₽</strong></div>`; }).join('');
+  document.getElementById('billTotal').textContent = `${Math.round(sum*(1+tipPct/100))} ₽`;
+}
+function openPack(k){ const u=INVOICES[k]; if(!u) return; if(tgApp && tgApp.openInvoice) tgApp.openInvoice(u, st=>{ if(st==='paid') showToast(I18N[curLang].paid_toast); }); else window.open(u,'_blank'); }
+function applyI18n(){
+  const d=I18N[curLang]; document.documentElement.lang=curLang;
+  document.getElementById('langBtn').textContent=curLang==='ru'?'🇬🇧 EN':'🇷🇺 RU';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(d[k]) el.textContent=d[k]; });
+  renderBill();
+  document.getElementById('packsWrap').innerHTML = PACKS.map(p=>{
+    const tag = curLang==='ru'?p.tag_ru:p.tag_en;
+    return `<button class="pack ${p.featured?'featured':''}" onclick="openPack('${p.key}')">${tag?`<span class="pack-tag ${p.cls||''}">${tag}</span>`:''}<div><div class="pack-name">${curLang==='ru'?p.name_ru:p.name_en}</div><div class="pack-desc">${curLang==='ru'?p.desc_ru:p.desc_en}</div></div><div class="pack-price">⭐ ${p.stars} Stars</div></button>`;
+  }).join('');
+}
+function toggleLang(){ curLang=curLang==='ru'?'en':'ru'; applyI18n(); }
+applyI18n();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Reels Captions & Uniquifier — @railway_robot</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+:root{--bg:#0b1020;--card:#131b2e;--card2:#0f1627;--border:rgba(148,163,184,.16);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--gold:#facc15;--green:#34d399;--btn:#2563eb;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:12px 14px 28px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.brand{font-weight:800;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.pill-badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:var(--accent);font-weight:700}
+.lang-btn{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px;}
+.hero-title{font-size:17px;font-weight:800;margin:0 0 4px}
+.hero-sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+.cta-main{display:block;width:100%;text-align:center;text-decoration:none;background:var(--btn);color:#fff;font-weight:700;font-size:14px;padding:11px 14px;border-radius:12px;border:0;cursor:pointer;}
+.section-h{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 2px 8px;font-weight:700}
+.packs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+.pack{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 11px;cursor:pointer;text-align:left;color:var(--text);display:flex;flex-direction:column;justify-content:space-between;min-height:112px;}
+.pack.featured{border-color:rgba(250,204,21,.55);background:linear-gradient(180deg,rgba(250,204,21,.08),var(--card))}
+.pack-tag{position:absolute;top:-8px;right:10px;background:var(--gold);color:#090d16;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;}
+.pack-tag.blue{background:var(--accent)}
+.pack-name{font-size:13px;font-weight:700;margin-bottom:3px;padding-right:6px}
+.pack-desc{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.pack-price{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:14px;color:var(--gold);}
+.widget{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px;}
+.style-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;}
+.chip.active{background:var(--accent);color:#090d16;border-color:var(--accent)}
+.sub-stage{background:radial-gradient(circle at 30% 20%,#1e293b,#020617);border-radius:12px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px;border:1px solid var(--border);position:relative;overflow:hidden;}
+.sub-stage.split{justify-content:space-between;min-height:184px;padding:0}
+.split-top{width:100%;height:96px;display:flex;align-items:flex-end;justify-content:center;padding:10px;background:radial-gradient(circle at 30% 20%,#1e293b,#020617)}
+.split-bot{width:100%;height:88px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border-top:2px dashed rgba(250,204,21,.45);background:linear-gradient(135deg,#064e3b,#1e3a8a);color:#ecfdf5}
+.sub-line{font-size:19px;font-weight:900;text-align:center;letter-spacing:.01em;transition:.15s}
+.sub-line .hi{color:#facc15;text-shadow:0 2px 10px rgba(250,204,21,.45)}
+.sub-stage.neon .sub-line{color:#e0f2fe;text-shadow:0 0 12px #38bdf8}
+.sub-stage.neon .hi{color:#34d399;text-shadow:0 0 14px #34d399}
+.sub-stage.clean .sub-line{font-size:15px;font-weight:600;background:rgba(2,6,23,.72);padding:4px 10px;border-radius:8px;text-transform:none}
+.sub-stage.tiktok .sub-line{text-transform:uppercase;text-shadow:0 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.circle-box{width:146px;height:146px;border-radius:50%;border:3px solid var(--accent);margin:10px auto 6px;overflow:hidden;background:#020617;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--muted);text-align:center;padding:8px;}
+.circle-box video{width:100%;height:100%;object-fit:cover}
+input[type=file]{width:100%;font-size:12px;color:var(--muted);margin-top:6px}
+.voice-out{background:#020617;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px;color:#e2e8f0;white-space:pre-line;min-height:96px;}
+.bill-item{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;background:#020617;border:1px solid var(--border);border-radius:9px;margin-bottom:6px;font-size:12.5px;cursor:pointer;}
+.bill-item.checked{border-color:var(--green);background:rgba(52,211,153,.09)}
+.bill-summary{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:13px;font-weight:700;}
+.badge-prem{background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;border-radius:11px;padding:8px 11px;font-size:12.5px;font-weight:700;margin-bottom:10px}
+.step-li{background:#020617;border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:7px;font-size:12.5px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;background:#065f46;color:#ecfdf5;border:1px solid #34d399;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;text-align:center;display:none;z-index:99;box-shadow:0 10px 25px rgba(0,0,0,.45);}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🎬 @railway_robot <span class="pill-badge">Studio</span></div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">🇬🇧 EN</button>
+  </div>
+  
+    <div class="hero-card">
+      <div class="hero-title">@railway_robot — <span data-i18n="title">Субтитры, кружочки и уникализация</span></div>
+      <p class="hero-sub" data-i18n="desc">Субтитры как в Reels/TikTok, кружочки 640×640, уникализация метаданных и 720×1280 split-screen с геймплеем (резка мыла, паркур, сабвей).</p>
+      <a class="cta-main" href="https://t.me/railway_robot?start=tma_sub" data-i18n="cta">🎬 Вернуться в @railway_robot</a>
+    </div>
+    <div class="section-h" data-i18n="sec_preview">Интерактивное превью стилей, split-screen и кружка</div>
+    <div class="widget">
+      <div class="style-row">
+        <button class="chip active" onclick="setSubStyle('tiktok',this)">TikTok Bold</button>
+        <button class="chip" onclick="setSubStyle('neon',this)">Neon Karaoke</button>
+        <button class="chip" onclick="setSubStyle('clean',this)">Minimal Clean</button>
+      </div>
+      <div class="style-row">
+        <button class="chip active" onclick="setGp('none',this)" data-i18n="gp_none">🚫 Обычный формат</button>
+        <button class="chip" onclick="setGp('soap',this)" data-i18n="gp_soap">🧼 Мыло (split)</button>
+        <button class="chip" onclick="setGp('parkour',this)" data-i18n="gp_parkour">🏃 Паркур (split)</button>
+        <button class="chip" onclick="setGp('subway',this)" data-i18n="gp_subway">🚆 Сабвей (split)</button>
+      </div>
+      <div class="sub-stage tiktok" id="subStage">
+        <div class="split-top" id="splitTop"><div class="sub-line" id="subLine">СУБТИТРЫ <span class="hi">ЗА 15 СЕКУНД</span></div></div>
+        <div class="split-bot" id="splitBot" style="display:none">🎮 Геймплей снизу (720×1280 · без звука)</div>
+      </div>
+      <div class="circle-box" id="circleStage" data-i18n="circle_hint">Выберите MP4/MOV с устройства — локальный тест 640×640 кружка</div>
+      <input type="file" id="circleInput" accept="video/*">
+    </div>
+    <div class="section-h" data-i18n="sec_packs">Пакеты Telegram Stars для @railway_robot</div>
+    <div class="packs" id="packsWrap"></div>
+    
+  <div class="toast" id="toast"></div>
+<script>
+const tgApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tgApp) { try { tgApp.ready(); tgApp.expand(); } catch(e){} }
+let curLang = (() => {
+  const tgLang = tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user && tgApp.initDataUnsafe.user.language_code;
+  return (tgLang || navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+})();
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>{t.style.display='none';},3600); }
+
+const INVOICES = {"pack_5": "https://t.me/$uoPfh2G5SERgAQAAJYFTbGrf0lU", "pack_10": "https://t.me/$Rxtpy2G5SERhAQAACsxmubisFEg", "pack_25": "https://t.me/$J3Z8MmG5SERiAQAARbE9afcMcUs", "pro_30d": "https://t.me/$UwY-IWG5SERjAQAApWvBXVxUfPM"};
+const PACKS = [{"key": "pack_5", "stars": 5, "tag_ru": "СТАРТ", "tag_en": "STARTER", "cls": "blue", "name_ru": "3 чистых видео + .SRT", "name_en": "3 Clean Videos + .SRT", "desc_ru": "Без вотермарки в углу + экспорт субтитров", "desc_en": "No watermark + clean .SRT export"}, {"key": "pack_10", "stars": 10, "name_ru": "10 чистых видео", "name_en": "10 Clean Videos", "desc_ru": "Субтитры, кружочки и split-screen до 120с", "desc_en": "Captions, circles & split-screen up to 120s"}, {"key": "pack_25", "stars": 15, "tag_ru": "ВЫГОДНО", "tag_en": "BEST VALUE", "cls": "", "featured": true, "name_ru": "25 чистых видео", "name_en": "25 Clean Videos", "desc_ru": "0.6⭐ за рендер · все стили + уникализация", "desc_en": "0.6⭐/render · all styles + uniquify"}, {"key": "pro_30d", "stars": 29, "name_ru": "PRO Безлимит 30д", "name_en": "PRO Unlimited 30d", "desc_ru": "До 3 мин (fair-use 25/день)", "desc_en": "Up to 3 min (fair-use 25/day)"}];
+const I18N = {
+  ru: {
+    title:'Субтитры, кружочки и уникализация',
+    desc:'Субтитры как в Reels/TikTok, кружочки 640×640, уникализация метаданных и 720×1280 split-screen с геймплеем (резка мыла, паркур, сабвей).',
+    cta:'🎬 Вернуться в @railway_robot',
+    sec_preview:'Интерактивное превью стилей, split-screen и кружка',
+    gp_none:'🚫 Обычный формат', gp_soap:'🧼 Мыло (split)', gp_parkour:'🏃 Паркур (split)', gp_subway:'🚆 Сабвей (split)',
+    circle_hint:'Выберите MP4/MOV с устройства — локальный тест 640×640 кружка',
+    sec_packs:'Пакеты Telegram Stars для @railway_robot',
+    paid_toast:'Оплата прошла! Кредиты зачислены в @railway_robot.'
+  },
+  en: {
+    title:'Reels Captions, Circles & Uniquifier',
+    desc:'CapCut-style captions, 640×640 circles, metadata/noise uniquification, and 720×1280 split-screen gameplay (soap, parkour, subway).',
+    cta:'🎬 Open @railway_robot',
+    sec_preview:'Interactive style, split-screen & 640×640 circle preview',
+    gp_none:'🚫 Normal', gp_soap:'🧼 Soap (split)', gp_parkour:'🏃 Parkour (split)', gp_subway:'🚆 Subway (split)',
+    circle_hint:'Pick local MP4/MOV to preview circular 640×640 framing',
+    sec_packs:'Telegram Stars Packs (@railway_robot)',
+    paid_toast:'Paid! Credits added to @railway_robot.'
+  }
+};
+const GP_LABELS = {
+  soap:'🧼 ASMR Soap Cutting (рандомный луп из 14 видео)',
+  parkour:'🏃 Minecraft Shader Parkour (рандомный луп из 15 видео)',
+  subway:'🚆 Subway Surfers No-HUD (рандомный луп из 9 видео)'
+};
+function setSubStyle(s, btn){
+  const st = document.getElementById('subStage');
+  const isSplit = st.classList.contains('split');
+  st.className = 'sub-stage ' + s + (isSplit ? ' split' : '');
+  btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active');
+}
+function setGp(gp, btn){
+  btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active');
+  const st = document.getElementById('subStage'), bot = document.getElementById('splitBot');
+  if (gp === 'none'){ st.classList.remove('split'); bot.style.display='none'; }
+  else { st.classList.add('split'); bot.style.display='flex'; bot.textContent = GP_LABELS[gp]; }
+}
+document.getElementById('circleInput').addEventListener('change', e=>{
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  document.getElementById('circleStage').innerHTML = `<video src="${URL.createObjectURL(f)}" controls autoplay muted loop playsinline></video>`;
+});
+const phrases = ['СУБТИТРЫ <span class="hi">ЗА 15 СЕКУНД</span>','КРУЖОЧЕК <span class="hi">640×640</span>','УНИКАЛИЗАЦИЯ <span class="hi">+ ГЕЙМПЛЕЙ</span>'];
+let pi = 0; setInterval(()=>{ pi=(pi+1)%phrases.length; const el=document.getElementById('subLine'); if(el) el.innerHTML=phrases[pi]; }, 1800);
+function openPack(k){
+  const url = INVOICES[k]; if(!url) return;
+  if(tgApp && tgApp.openInvoice){ tgApp.openInvoice(url, st=>{ if(st==='paid') showToast(I18N[curLang].paid_toast); }); }
+  else window.open(url, '_blank');
+}
+function applyI18n(){
+  const d = I18N[curLang]; document.documentElement.lang = curLang;
+  document.getElementById('langBtn').textContent = curLang === 'ru' ? '🇬🇧 EN' : '🇷🇺 RU';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(d[k]) el.textContent=d[k]; });
+  document.getElementById('packsWrap').innerHTML = PACKS.map(p=>{
+    const tag = curLang==='ru' ? p.tag_ru : p.tag_en;
+    return `<button class="pack ${p.featured?'featured':''}" onclick="openPack('${p.key}')">${tag?`<span class="pack-tag ${p.cls||''}">${tag}</span>`:''}<div><div class="pack-name">${curLang==='ru'?p.name_ru:p.name_en}</div><div class="pack-desc">${curLang==='ru'?p.desc_ru:p.desc_en}</div></div><div class="pack-price">⭐ ${p.stars} Stars</div></button>`;
+  }).join('');
+}
+function toggleLang(){ curLang = curLang==='ru'?'en':'ru'; applyI18n(); }
+applyI18n();
+
+</script>
+</body>
+</html>
