@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>GiftBox v11.3 • NFT-Подарки Telegram, Боксы и Игры</title>
+  <title>GiftBox v11.4 • NFT-Подарки Telegram, Боксы и Игры</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="./lottie.min.js"></script>
   <style>
@@ -808,6 +808,10 @@
       <button class="fpill" id="if-prem" onclick="setInvFilter('prem')">👑 Premium</button>
     </div>
     <div class="inv-grid" id="invGrid"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px">
+      <button class="info-btn" style="padding:9px;font-size:11.5px;border-radius:11px" onclick="openSupportModal()">💬 Поддержка</button>
+      <button class="info-btn" style="padding:9px;font-size:11.5px;border-radius:11px" onclick="openTermsModal()">📜 Правила</button>
+    </div>
   </section>
 
   <!-- TAB 4: BONUSES, VIP, STREAK, PROMO, ALBUM & LEADERBOARD -->
@@ -871,7 +875,7 @@
 
     <div class="mini-box" style="margin-bottom:9px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <strong>🏆 Топ игроков Arcade</strong>
+        <strong>🏆 Топ коллекционеров</strong>
         <button class="info-btn" onclick="loadLeaderboard()">🔄 Обновить</button>
       </div>
       <div id="lbList"><div style="font-size:11.5px;color:var(--muted)">Нажми «Обновить» чтобы загрузить таблицу лидеров</div></div>
@@ -895,6 +899,10 @@
       </div>
     </div>
     <div class="pack-grid" id="packGrid"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px">
+      <button class="info-btn" style="padding:9px;font-size:11.5px;border-radius:11px" onclick="openSupportModal()">💬 Поддержка</button>
+      <button class="info-btn" style="padding:9px;font-size:11.5px;border-radius:11px" onclick="openTermsModal()">📜 Правила</button>
+    </div>
   </section>
 
   <!-- FLOATING DOCK -->
@@ -1356,6 +1364,49 @@ async function verifyChannelGate(){
       showToast('❌ Подпишись на все обязательные каналы и нажми ещё раз!', true);
     }
   }catch(e){ showToast(e.message, true); } finally{ if (btn) btn.disabled = false; }
+}
+
+function openSupportModal(){
+  const m = document.getElementById('modalBody'); m.classList.remove('multi10');
+  const paid = STATE?.user?.paid_stars_total || 0;
+  m.innerHTML = `<h3 style="margin:0 0 6px">💬 Поддержка GiftBox</h3>
+    <p style="font-size:11.5px;color:#cbd5e1;line-height:1.45;margin:4px 0 8px">
+      Вопросы по оплате Telegram Stars, начислению 💎 или доставке подарков? Опишите проблему — ответ придёт прямо в чат с ботом.
+      <br><span style="color:var(--muted)">Ваш ID: <code>${STATE?.user?.user_id || ''}</code> · Оплачено: <b>${paid} ⭐</b></span>
+    </p>
+    <textarea id="supTxt" class="inp" rows="4" maxlength="1000" placeholder="Опишите ваш вопрос (номер заказа, название подарка или суть проблемы)..." style="resize:vertical;margin-bottom:8px"></textarea>
+    <button class="btn gold" style="width:100%;margin-bottom:6px" id="supSendBtn" onclick="submitSupportTicket()">📤 Отправить в поддержку</button>
+    <button class="btn" style="width:100%" onclick="openTermsModal()">📜 Открыть правила сервиса</button>`;
+  document.getElementById('overlay').classList.add('open');
+}
+async function submitSupportTicket(){
+  const el = document.getElementById('supTxt');
+  const btn = document.getElementById('supSendBtn');
+  const msg = (el?.value || '').trim();
+  if (msg.length < 5){ showToast('Опишите вопрос чуть подробнее (от 5 символов)', true); return; }
+  if (btn) btn.disabled = true;
+  try{
+    const res = await api('/api/support', 'POST', {message: msg});
+    closeModal(true);
+    haptic('ok');
+    showToast(res.message || '✅ Обращение отправлено! Ответ придёт в чат с ботом.');
+  }catch(e){ showToast(e.message, true); } finally{ if (btn) btn.disabled = false; }
+}
+function openTermsModal(){
+  const m = document.getElementById('modalBody'); m.classList.remove('multi10');
+  m.innerHTML = `<h3 style="margin:0 0 8px">📜 Правила и условия</h3>
+    <div style="text-align:left;font-size:11.5px;color:#cbd5e1;line-height:1.5;max-height:58vh;overflow-y:auto;padding-right:4px">
+      <p style="margin:0 0 7px"><b>1. Характер сервиса:</b> GiftBox — развлекательное мини-приложение с тематическими боксами, апгрейдами, контрактами 5→1 и коллекционными подарками Telegram / NFT.</p>
+      <p style="margin:0 0 7px"><b>2. Виртуальная валюта (💎):</b> Алмазы за Telegram Stars (XTR) используются только внутри приложения. Вывода в рубли, на карты или в TON/USDT нет — доступны цифровые подарки Telegram, NFT и Telegram Premium.</p>
+      <p style="margin:0 0 7px"><b>3. Открытые шансы:</b> Точные вероятности выпадения (%) указаны в каждом боксе до открытия.</p>
+      <p style="margin:0 0 7px"><b>4. Сроки доставки призов:</b> Обычные подарки (15–100⭐) отправляются ботом сразу после подтверждения доступа; коллекционные NFT и TG Premium доставляются за 1–24 часа.</p>
+      <p style="margin:0"><b>5. Поддержка:</b> По любым вопросам оплаты или доставки нажмите «💬 Поддержка» или отправьте <code>/paysupport</code> боту.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px">
+      <button class="btn gold" onclick="openSupportModal()">💬 Поддержка</button>
+      <button class="btn" onclick="closeModal(true)">Понятно</button>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
 }
 
 // ── State & Render All ──
